@@ -1,0 +1,58 @@
+{
+ "title": "Self test: all space types",
+ "description": "Two maps (Web Mercator, lon/lat), two raster images, two SVGs. Used by the automated tests.",
+ "status": "ready",
+ "spaces": [
+  {
+   "id": "osm",
+   "type": "map",
+   "title": "Map (EPSG:3857)",
+   "center": [
+    8.55,
+    47.38
+   ],
+   "zoom": 11
+  },
+  {
+   "id": "geo",
+   "type": "map",
+   "title": "Map (EPSG:4326)",
+   "center": [
+    8.55,
+    47.38
+   ],
+   "zoom": 10,
+   "projection": "EPSG:4326"
+  },
+  {
+   "id": "png1",
+   "type": "image",
+   "title": "PNG 1",
+   "url": "png1.png"
+  },
+  {
+   "id": "png2",
+   "type": "image",
+   "title": "PNG 2",
+   "url": "png2.png"
+  },
+  {
+   "id": "svg1",
+   "type": "image",
+   "title": "SVG 1",
+   "url": "svg1.svg"
+  },
+  {
+   "id": "svg2",
+   "type": "image",
+   "title": "SVG 2",
+   "url": "svg2.svg"
+  }
+ ],
+ "points": "points.json",
+ "fallbackStrategy": "nearest_side",
+ "circle": {
+  "radius": 500,
+  "mode": "exact"
+ }
+}

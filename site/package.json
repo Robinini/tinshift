@@ -1,0 +1,19 @@
+{
+  "name": "tinmap-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "tinmap": "1.0.0-alpha.0",
+    "tinshift": "1.0.0-alpha.0",
+    "ol": "^10.11.0",
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}

@@ -3,9 +3,17 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "packages/tinshift"
+    "packages/tinshift",
+    "packages/tinmap",
+    "site"
   ],
   "scripts": {
-    "test": "npm test --workspaces --if-present"
+    "test": "npm test -w packages/tinshift -w packages/tinmap",
+    "test:e2e": "playwright test",
+    "dev": "npm run dev -w site",
+    "build": "npm run build -w site"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
   }
 }

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22none%22 stroke=%22%23dc241f%22 stroke-width=%223%22/%3E%3C/svg%3E" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tinmap – link maps, schematics and photos</title>
+  </head>
+  <body>
+    <header class="top">
+      <a class="logo" href="./">tinmap</a>
+      <h1>Link maps, schematics and photos</h1>
+      <p><a href="https://github.com/Robinini/tinmap">Source on GitHub</a></p>
+    </header>
+    <section class="intro">
+      <p>
+        Point somewhere in one picture and see the same place in all the others. tinmap links any
+        number of maps, schematic plans, illustrations and photos through shared control points,
+        using a triangulated network (TIN) like the one in <a href="https://proj.org/en/stable/operations/transformations/tinshift.html">PROJ's tinshift</a>.
+        It works in every direction, shows your GPS position, and draws circles such as a
+        "5 minutes walk" as they look on each picture.
+      </p>
+    </section>
+    <main class="gallery"></main>
+    <script type="module" src="./src/index.js"></script>
+  </body>
+</html>

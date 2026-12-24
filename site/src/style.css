@@ -1,0 +1,80 @@
+:root {
+  --fg: #1b1b1f;
+  --muted: #5d5d66;
+  --line: #d9d9e0;
+  --bg: #f6f6f8;
+  --accent: #dc241f; /* roundel red */
+  --accent2: #0019a8;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent2); }
+header.top {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  padding: 0.6rem 1rem; background: #fff; border-bottom: 1px solid var(--line);
+}
+header.top h1 { font-size: 1.15rem; margin: 0; }
+header.top .logo { font-weight: 800; color: var(--accent); text-decoration: none; }
+header.top p { margin: 0; color: var(--muted); font-size: 0.9rem; flex: 1 1 20rem; }
+.toolbar {
+  display: flex; gap: 0.6rem 1.2rem; flex-wrap: wrap; align-items: center;
+  padding: 0.5rem 1rem; background: #fff; border-bottom: 1px solid var(--line); font-size: 0.9rem;
+}
+.toolbar label { display: inline-flex; align-items: center; gap: 0.35rem; }
+.toolbar input[type='range'] { width: 7rem; }
+.toolbar input[type='search'], .toolbar select, .toolbar input[type='text'] { padding: 0.25rem 0.4rem; font: inherit; }
+button, .button {
+  font: inherit; padding: 0.3rem 0.7rem; border: 1px solid var(--line); border-radius: 6px;
+  background: #fff; cursor: pointer; text-decoration: none; color: inherit;
+}
+button:hover, .button:hover { border-color: var(--accent2); }
+button.primary { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+.status { color: var(--muted); font-size: 0.85rem; }
+.panels {
+  display: grid; gap: 0.6rem; padding: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  height: calc(100vh - 7.5rem); min-height: 420px;
+}
+.panels.many { height: auto; grid-auto-rows: minmax(380px, 45vh); }
+.panel { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; min-height: 0; }
+.panel > h2 { display: flex; gap: 0.5rem; align-items: center; font-size: 0.95rem; margin: 0; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--line); }
+.panel > h2 .scale { margin-left: auto; font-weight: 400; color: var(--muted); font-size: 0.8rem; }
+.panel > h2 a { text-decoration: none; font-weight: 400; }
+.panel .view { flex: 1; min-height: 0; position: relative; }
+.panel.hidden { display: none; }
+.panels.single { grid-template-columns: 1fr; height: 100vh; padding: 0; }
+.notice { margin: 1rem; padding: 1rem 1.2rem; background: #fff8e1; border: 1px solid #f0d58a; border-radius: 8px; max-width: 60rem; }
+.notice h2 { margin-top: 0; }
+.attribution { font-size: 0.8rem; color: var(--muted); padding: 0 1rem 1rem; }
+.tinmap-label { font: 600 12px system-ui, sans-serif; fill: #111; stroke: #fff; stroke-width: 3px; paint-order: stroke; }
+.leaflet-tooltip.tinmap-label { background: rgba(255,255,255,0.9); border: 0; box-shadow: none; padding: 0 4px; font-weight: 600; }
+
+/* gallery */
+.gallery { display: grid; gap: 1rem; padding: 1rem; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); max-width: 80rem; margin: 0 auto; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.card h2 { margin: 0; font-size: 1.1rem; }
+.card p { margin: 0; color: var(--muted); flex: 1; }
+.card .tag { align-self: flex-start; font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 99px; background: #eef; }
+.card .tag.wip { background: #fff3cd; }
+.intro { max-width: 80rem; margin: 0 auto; padding: 1rem 1rem 0; }
+.intro p { max-width: 50rem; }
+
+/* editor */
+.editor { display: grid; grid-template-columns: 1fr 22rem; height: calc(100vh - 7.5rem); }
+.editor .panels { height: 100%; }
+.side { border-left: 1px solid var(--line); background: #fff; display: flex; flex-direction: column; min-height: 0; }
+.side .section { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.9rem; }
+.side .list { flex: 1; overflow: auto; font-size: 0.85rem; }
+.side table { width: 100%; border-collapse: collapse; }
+.side td, .side th { padding: 0.2rem 0.4rem; border-bottom: 1px solid #eee; text-align: left; }
+.side tr.active { background: #e8eeff; }
+.side tr { cursor: pointer; }
+.side .missing { color: #bbb; }
+.warn { color: #b00; }
+@media (max-width: 800px) {
+  .editor { grid-template-columns: 1fr; height: auto; }
+  .panels { height: auto; grid-auto-rows: 60vh; }
+}

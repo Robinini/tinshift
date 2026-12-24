@@ -1,0 +1,32 @@
+{
+  "name": "tinmap",
+  "version": "1.0.0-alpha.0",
+  "description": "Link positions between maps, schematics, images and photos with TIN (control point) transformations. Core + OpenLayers, Leaflet and DOM adapters.",
+  "keywords": ["openlayers", "leaflet", "tin", "rubber-sheeting", "schematic", "tube map", "georeferencing", "image"],
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./ol": "./src/ol/index.js",
+    "./leaflet": "./src/leaflet/index.js",
+    "./dom": "./src/dom/index.js"
+  },
+  "files": ["src", "LICENSE"],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "tinshift": "1.0.0-alpha.0"
+  },
+  "peerDependencies": {
+    "ol": ">=9",
+    "leaflet": ">=1.9"
+  },
+  "peerDependenciesMeta": {
+    "ol": { "optional": true },
+    "leaflet": { "optional": true }
+  },
+  "author": "Robin Dainton",
+  "license": "BSD-2-Clause",
+  "repository": { "type": "git", "url": "git+https://github.com/Robinini/tinmap.git", "directory": "packages/tinmap" }
+}

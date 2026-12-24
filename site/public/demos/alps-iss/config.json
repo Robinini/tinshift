@@ -1,0 +1,15 @@
+{
+  "title": "The Alps from the ISS",
+  "description": "An astronaut photo of the Alps linked to the map. Point at a peak, lake or valley in either view. If you are in the area, show your own location on the photo.",
+  "status": "needs-data",
+  "needs": "Needs an ISS photo of the Alps (NASA astronaut photos from eol.jsc.nasa.gov are public domain) and 30–80 control points: lakes (Geneva, Constance, Como, Garda...), peaks (Mont Blanc, Matterhorn...), valley junctions and cities, each set on the photo and the map.",
+  "spaces": [
+    { "id": "iss", "type": "image", "title": "Photo from the ISS", "url": "iss.jpg" },
+    { "id": "osm", "type": "map", "title": "OpenStreetMap", "center": [9.5, 46.3], "zoom": 7 }
+  ],
+  "points": "points.json",
+  "fallbackStrategy": "none",
+  "circle": { "radius": 10000, "max": 50000, "mode": "exact", "label": "Circle" },
+  "geolocation": true,
+  "warp": [{ "image": "iss", "map": "osm", "opacity": 0.4 }]
+}

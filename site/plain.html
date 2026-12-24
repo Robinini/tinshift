@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22none%22 stroke=%22%23dc241f%22 stroke-width=%223%22/%3E%3C/svg%3E" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tinmap without a map library</title>
+    <style>
+      .plain { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1rem; align-items: start; }
+      .plain figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 0.5rem; }
+      .plain figcaption { font-weight: 600; padding-bottom: 0.4rem; }
+      .plain img, .plain svg.geo { width: 100%; height: auto; display: block; }
+      .plain svg.geo circle { fill: #0019a8; }
+      .plain pre { grid-column: 1 / -1; background: #fff; border: 1px solid var(--line); padding: 0.8rem; overflow: auto; font-size: 0.8rem; }
+      @media (max-width: 800px) { .plain { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <a class="logo" href="./">tinmap</a>
+      <h1>No map library</h1>
+      <p>An &lt;img&gt; of the Tube map and an inline &lt;svg&gt; with the stations at their real positions, linked with DomSpace.</p>
+    </header>
+    <main class="plain">
+      <figure><figcaption>Tube map (&lt;img&gt;)</figcaption><img id="tube" alt="Tube map" /></figure>
+      <figure><figcaption>Real positions (inline &lt;svg&gt;, Web Mercator)</figcaption><svg class="geo" id="geo"></svg></figure>
+      <pre id="code"></pre>
+    </main>
+    <script type="module" src="./src/plain.js"></script>
+  </body>
+</html>

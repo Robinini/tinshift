@@ -1,0 +1,15 @@
+{
+  "title": "US Capitol from different angles",
+  "description": "Point at a feature in one photo to see it in the others. Photos without a feature visible simply show nothing for it.",
+  "status": "needs-data",
+  "needs": "Needs 3–5 freely licensed photos of the Capitol's west front from different angles (e.g. public domain photos by the Architect of the Capitol, or CC-licensed photos of 6 January 2021 from Wikimedia Commons), plus 20–40 control points per photo (window corners, columns, statues, dome features). Points only need to be set in the photos where they are visible. An OpenStreetMap panel of the Capitol grounds can be added so your location is shown if you are there.",
+  "spaces": [
+    { "id": "photo1", "type": "image", "title": "Photo 1", "url": "photo1.jpg" },
+    { "id": "photo2", "type": "image", "title": "Photo 2", "url": "photo2.jpg" },
+    { "id": "photo3", "type": "image", "title": "Photo 3", "url": "photo3.jpg" },
+    { "id": "osm", "type": "map", "title": "OpenStreetMap", "center": [-77.0091, 38.8899], "zoom": 18 }
+  ],
+  "points": "points.json",
+  "fallbackStrategy": "none",
+  "geolocation": true
+}

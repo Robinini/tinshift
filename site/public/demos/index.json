@@ -1,0 +1,54 @@
+[
+  {
+    "id": "london",
+    "title": "London Underground ↔ OpenStreetMap",
+    "kind": "schematic ↔ map",
+    "status": "ready",
+    "description": "Point at the Tube map to see the real place, or at the street map to see it on the Tube map. Shows the 5 minutes walk circle as an ellipse and can bend the street map to fit the schematic."
+  },
+  {
+    "id": "capitol",
+    "title": "US Capitol from different angles",
+    "kind": "photo ↔ photos",
+    "status": "needs-data",
+    "description": "Several photos of the Capitol, with and without the crowd of 6 January 2021. Point at a window in one photo and see it in the others."
+  },
+  {
+    "id": "alps-iss",
+    "title": "The Alps from the ISS",
+    "kind": "photo ↔ map",
+    "status": "needs-data",
+    "description": "An astronaut photo of the Alps linked with OpenStreetMap in both directions. In Europe? Show where you are on the photo."
+  },
+  {
+    "id": "ski",
+    "title": "Illustrated ski map ↔ real terrain",
+    "kind": "illustration ↔ map",
+    "status": "needs-data",
+    "description": "A classic painted piste map linked to the real map: peaks, restaurants and pistes from OpenStreetMap drawn onto the illustration, and back."
+  },
+  {
+    "id": "leaflet",
+    "href": "leaflet.html",
+    "title": "Leaflet version",
+    "kind": "Leaflet adapter",
+    "status": "ready",
+    "description": "The London demo using Leaflet instead of OpenLayers."
+  },
+  {
+    "id": "plain",
+    "href": "plain.html",
+    "title": "No map library",
+    "kind": "plain HTML / SVG",
+    "status": "ready",
+    "description": "tinmap on a plain web page: an <img> and an inline <svg>, no map library."
+  },
+  {
+    "id": "editor",
+    "href": "editor.html",
+    "title": "Control point editor",
+    "kind": "tool",
+    "status": "ready",
+    "description": "Create your own: load maps and images, click matching points, check the triangles, and export the control points (or PROJ TIN JSON)."
+  }
+]
