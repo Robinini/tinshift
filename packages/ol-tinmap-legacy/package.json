@@ -1,0 +1,21 @@
+{
+  "name": "ol-tinmap",
+  "version": "0.1.0",
+  "description": "OpenLayers extension to ol.Map, adding pointer or Geolocation position and displaxing position marker in other elements using TIN grids",
+  "keywords": [
+    "map",
+    "mapping",
+    "openlayers"
+  ],
+  "main": "./ol-tinmap/index.js",
+  "scripts": {
+    "test": ""
+  },
+  "author": "Robin Dainton",
+  "license": "BSD 2-clause",
+  "dependencies": {
+    "delaunator": "^5.0.0",
+    "ol": "^8.2.0",
+    "tinshift": "^0.1.1"
+  }
+}

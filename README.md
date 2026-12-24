@@ -1,33 +1,26 @@
 # tinmap
-[OpenLayers](https://openlayers.org/) extension to map pointer or Geolocation position to other elements using TIN grids
 
-## Installation
+Link positions between maps, schematics, images and photos using triangulated control
+points (TINs). Point at a station on a street map and see it on the Tube map. Point at
+a lift on a ski map and see it on the satellite view.
 
-This package is [hosted on npm](https://www.npmjs.com/package/ol-tinmap) so you can install it with npm
+This is a monorepo:
+
+| Package | Status | What |
+|---|---|---|
+| [`packages/tinshift`](packages/tinshift) | rewrite, tested | The engine: JS port of PROJ `+proj=tinshift`, with a proj4js adapter |
+| [`packages/ol-tinmap-legacy`](packages/ol-tinmap-legacy) | original 2024 code | OpenLayers UI (Spaces, Pointers, Markers). It will be rebuilt on the new engine |
+
+## Development
 
 ```
-npm i ol-tinmap
+npm install
+npm test
 ```
 
-## Use
+The engine's tests compare results with PROJ's `cct` tool when it is installed
+(`apt install proj-bin`).
 
-Import module classes required
+## Licence
 
-```javascript
-import {Tinmap} from 'tinmap/tinmap';
-import {VectorSpace, DomSpace} from 'tinmap/space';
-import {MapPointer} from 'tinmap/pointer';
-```
-
-
-## How it works
-
-Create a Tinmap object...
-
-## Development status (as of Jan 2024)
-
-This is a deveopment version and is likely to change. Not ready for use.
-
-This is the first working version of my second NPM/JS package, created for use with OpenLayers.
-
-It will be continually tested and improved. Open to [hints and tips](https://github.com/Robinini/tinmap/issues) from the community.
+BSD-2-Clause. The tinshift package includes code ported from PROJ (MIT); see its README.

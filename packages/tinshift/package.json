@@ -1,0 +1,60 @@
+{
+  "name": "tinshift",
+  "version": "1.0.0-alpha.0",
+  "description": "JavaScript port of PROJ's triangulation based transformation (+proj=tinshift) and TIN JSON format",
+  "keywords": [
+    "proj",
+    "tinshift",
+    "tin",
+    "triangulation",
+    "transformation",
+    "rubber-sheeting",
+    "openlayers",
+    "proj4"
+  ],
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./build": "./src/build.js",
+    "./affine": "./src/affine.js",
+    "./proj4": "./src/proj4.js"
+  },
+  "bin": {
+    "tinshift": "./bin/tinshift.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "LICENSE",
+    "LICENSE-PROJ"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "delaunator": "^5.0.1"
+  },
+  "author": "Robin Dainton",
+  "license": "BSD-2-Clause AND MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Robinini/tinmap.git",
+    "directory": "packages/tinshift"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "proj4": "^2.23.0",
+    "ol": "^10.11.0"
+  },
+  "peerDependencies": {
+    "proj4": ">=2.9"
+  },
+  "peerDependenciesMeta": {
+    "proj4": {
+      "optional": true
+    }
+  }
+}
