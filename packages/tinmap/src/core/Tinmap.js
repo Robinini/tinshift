@@ -27,6 +27,8 @@ import { circleRing, transformGeoJSON } from './geometry.js';
  * @property {number} [segments=72]
  * @property {Array<string>} [origins=['pointer', 'search']] Which position
  *     origins get a circle.
+ * @property {import('./Space.js').DrawStyle} [style] Changes to the circle
+ *     style (default: the position's colour, dashed).
  */
 
 /**
@@ -535,7 +537,7 @@ export class Tinmap extends EventTarget {
     const segments = circle?.segments ?? 72;
     const ring = circleRing(center, r, segments);
     const mode = circle?.mode ?? 'exact';
-    const circleStyle = { ...style, radius: 0, width: 2, fill: style.fill, dash: [6, 4] };
+    const circleStyle = { ...style, radius: 0, width: 2, fill: style.fill, dash: [6, 4], ...circle?.style };
     for (const s of this.spaces) {
       /** @type {Array<Array<number>>|null} */
       let out = null;

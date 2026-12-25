@@ -11,8 +11,8 @@ test('gallery lists the demos', async ({ page }) => {
 test('capitol gallery: pictures in place, a spot shows only where it is covered', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('demo.html?d=capitol');
-  await ready(page, 7);
-  await expect(page.locator('.shot img')).toHaveCount(7);
+  await ready(page, 5);
+  await expect(page.locator('.shot img')).toHaveCount(5);
   await expect(page.locator('.ol-viewport')).toHaveCount(0); // no map, no zoom
   /** Hover the pointer over a control point in one picture; return which pictures show a marker. */
   const hover = async (spaceId, names) => {
@@ -34,7 +34,7 @@ test('capitol gallery: pictures in place, a spot shows only where it is covered'
   };
   // The dome above the colonnade is in every picture except the 1860 building site.
   const dome = ['Attic cornice (centre)', 'Foot of the ribbed dome (left)', 'Foot of the ribbed dome (right)'];
-  expect((await hover('photo2', dome)).sort()).toEqual(['closeup', 'photo1', 'photo3', 'photo4', 'walter']);
+  expect((await hover('photo2', dome)).sort()).toEqual(['closeup', 'photo1', 'walter']);
   // The roof towards the House wing is only in the 2016 and 1860 pictures.
   const wing = ['Centre building roof, south corner', 'House wing, south end of the roof', 'Foot of the colonnade (right)'];
   expect(await hover('photo2', wing)).toEqual(['build1860']);
@@ -98,6 +98,8 @@ test('ski demo: piste map and map linked, OSM lifts drawn on the painting', asyn
   const errors = trackErrors(page);
   await page.goto('demo.html?d=ski');
   await ready(page);
+  // The OSM overlay is off at first; switch it on.
+  await page.getByLabel('OpenStreetMap lifts and pistes').check();
   const keys = await page.evaluate(() => window.tinmap.getSpace('ski').layer.getSource().getFeatures().map((f) => f.get('tinmap:key')));
   expect(keys.some((k) => k && k.startsWith('overlay:'))).toBe(true);
   // The bottom of the Vacca lift on the painting is the bottom of the Vacca lift on the map.

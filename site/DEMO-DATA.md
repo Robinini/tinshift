@@ -41,8 +41,8 @@ Tips:
 - `"layout": "gallery"`: the pictures are plain `<img>` elements side by side at a fixed size
   (no zoom, no map), linked with `DomSpace`. `"fallbackStrategy": "none"`, so a spot is marked
   only in the pictures whose control points surround it.
-- Seven pictures of the west side (credits in `demos/capitol/LICENSE.md` and on the page): four
-  photos from 2012 to 2021, a close-up of the dome (2016), Thomas U. Walter's 1859 elevation
+- Five pictures of the west side (credits in `demos/capitol/LICENSE.md` and on the page): two
+  photos (2016, 2021), a close-up of the dome (2016), Thomas U. Walter's 1859 elevation
   drawing of the dome, and the dome being built in 1860.
 - `points.json`: 28 points placed by eye. 23 are on the dome, from the statue down to the foot of
   the colonnade, at the centre and at the left and right edges of each level. As the dome is

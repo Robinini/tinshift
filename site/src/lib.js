@@ -16,7 +16,8 @@ import { OlMapSpace, OlImageSpace } from 'tinmap/ol';
  *   geolocation: true,
  *   warp: [{image: "tube", map: "osm", opacity: 0.5}],
  *   overlays: [{from: "osm", url: "pistes.geojson", to: ["ski"], inSource: true,
- *               style: {...}, styles: {ski: {showNames: false}}}],  // styles: per-space changes
+ *               style: {...}, styles: {ski: {showNames: false}},  // styles: per-space changes
+ *               label: "OSM pistes", on: false}],    // label: show a switch; on: false = off at first
  *   layout: "gallery"                   // pictures only, fixed size, no map (DomSpace)
  * }
  */

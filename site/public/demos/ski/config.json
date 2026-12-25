@@ -1,6 +1,6 @@
 {
   "title": "Grüsch-Danusa piste map ↔ real terrain",
-  "description": "Point at a piste, lift or restaurant on the painted map to find it on the real map, and the other way round. Peaks, restaurants and pistes from OpenStreetMap are drawn onto the illustration.",
+  "description": "Point at a piste, lift or restaurant on the painted map to find it on the real map, and the other way round. Optionally, lifts and pistes from OpenStreetMap can be drawn onto the painting through the same triangles.",
   "status": "ready",
   "spaces": [
     {
@@ -44,7 +44,10 @@
         "ski": {
           "showNames": false
         }
-      }
+      },
+      "label": "OpenStreetMap lifts and pistes",
+      "title": "Lifts, pistes and restaurants from OpenStreetMap, transformed onto the piste map by the same triangles",
+      "on": false
     }
   ],
   "attribution": "Piste map © <a href=\"https://www.gruesch-danusa.ch\">Grüsch-Danusa</a>, all rights reserved (from gruesch-danusa.ch, retrieved 25 Dec 2026; shown as an example, not openly licensed). Map data © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors."

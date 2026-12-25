@@ -28,8 +28,17 @@
   "fallbackStrategy": "nearest_side",
   "circle": {
     "radius": 400,
-    "mode": "affine",
-    "label": "5 min walk"
+    "mode": "exact",
+    "label": "5 min walk",
+    "style": {
+      "color": "#555",
+      "fill": "rgba(110,110,110,0.35)",
+      "dash": [
+        6,
+        4
+      ],
+      "width": 2
+    }
   },
   "geolocation": true,
   "warp": [

@@ -22,7 +22,7 @@ other angles.
 
 - **London Underground ↔ OpenStreetMap**: both directions, 5 minutes walk ellipse,
   OpenStreetMap warped onto the Tube map, GPS position (OpenLayers)
-- **US Capitol**: seven pictures side by side, no map library; a spot is marked only in the
+- **US Capitol**: five pictures side by side, no map library; a spot is marked only in the
   pictures that show it
 - **The Alps from the ISS** ↔ OpenStreetMap (OpenLayers)
 - **Grüsch-Danusa piste map** ↔ OpenStreetMap, with lifts and pistes drawn onto the painting
@@ -55,6 +55,6 @@ demo folder has a `LICENSE.md` with full details.
 |---|---|---|---|
 | Ski | Piste map ("Pistenplan") of Grüsch-Danusa, https://www.gruesch-danusa.ch/public/assets/Gruesch-Danusa-Pistenplan-49-3000x3000-80.jpg | 25 Dec 2026 | **© Grüsch-Danusa, all rights reserved.** Not openly licensed. Shown only as an example, with a link to [gruesch-danusa.ch](https://www.gruesch-danusa.ch); it will be removed or replaced on request. |
 | London | Tube map "London Underground Overground DLR Crossrail map.svg", Sameboat and Wikimedians, Wikimedia Commons | 25 Dec 2026 | CC BY-SA 4.0 |
-| Capitol | Seven pictures from Wikimedia Commons: Ron Cogswell (2016), Tyler Merbler (2021), Ralf Roletschek (2012); Thomas U. Walter's dome elevation (1859) and the dome under construction (1860), Architect of the Capitol | 25 Dec 2026 | CC BY 2.0, CC BY-SA 3.0, public domain |
+| Capitol | Five pictures from Wikimedia Commons: Ron Cogswell (2016), Tyler Merbler (2021); Thomas U. Walter's dome elevation (1859) and the dome under construction (1860), Architect of the Capitol | 25 Dec 2026 | CC BY 2.0, public domain |
 | Alps | "ISS-57 Swiss Alps mountain range, Europe", NASA, ISS Expedition 57, Wikimedia Commons | 25 Dec 2026 | Public domain |
 | Maps and overlays | OpenStreetMap data (stations, pistes, lifts, places), via the Overpass API | 25 Dec 2026 | © OpenStreetMap contributors, ODbL 1.0 |

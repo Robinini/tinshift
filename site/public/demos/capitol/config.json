@@ -52,30 +52,10 @@
         1536,
         1154
       ]
-    },
-    {
-      "id": "photo3",
-      "type": "image",
-      "title": "From the north-west, 2012",
-      "url": "photo3.jpg",
-      "size": [
-        2400,
-        1349
-      ]
-    },
-    {
-      "id": "photo4",
-      "type": "image",
-      "title": "From the Reflecting Pool, 2012",
-      "url": "photo4.jpg",
-      "size": [
-        2400,
-        1594
-      ]
     }
   ],
   "points": "points.json",
   "fallbackStrategy": "none",
-  "attribution": "Pictures (Wikimedia Commons): <a href=\"https://commons.wikimedia.org/wiki/File:%27Area_Closed%27_--_West_Front_of_the_U.S._Capitol_Washington_(DC)_October_2016_(29766575073).jpg\">West front, 2016</a> and <a href=\"https://commons.wikimedia.org/wiki/File:Restored_Dome_of_the_U.S._Capitol_(West_Front)_Washington_(DC)_October_2016_(30382727226).jpg\">dome close-up, 2016</a>: Ron Cogswell, CC BY 2.0; <a href=\"https://commons.wikimedia.org/wiki/File:2021_storming_of_the_United_States_Capitol_DSC09254-2_(50820534063)_(retouched).jpg\">6 January 2021</a>: Tyler Merbler, CC BY 2.0; <a href=\"https://commons.wikimedia.org/wiki/File:Elevation,_Revised_Dome_Design_1859_(39945653514).jpg\">Elevation, revised dome design, 1859</a>: Thomas U. Walter (Architect of the Capitol), public domain; <a href=\"https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_Construction_of_the_Capitol_Dome_-_1860.jpg\">Construction of the Capitol dome, 1860</a>: Architect of the Capitol, public domain; <a href=\"https://commons.wikimedia.org/wiki/File:12-07-13-washington-by-RalfR-10.jpg\">From the north-west, 2012</a> and <a href=\"https://commons.wikimedia.org/wiki/File:12-07-13-washington-by-RalfR-50.jpg\">from the Reflecting Pool, 2012</a>: Ralf Roletschek, CC BY-SA 3.0.",
+  "attribution": "Pictures (Wikimedia Commons): <a href=\"https://commons.wikimedia.org/wiki/File:%27Area_Closed%27_--_West_Front_of_the_U.S._Capitol_Washington_(DC)_October_2016_(29766575073).jpg\">West front, 2016</a> and <a href=\"https://commons.wikimedia.org/wiki/File:Restored_Dome_of_the_U.S._Capitol_(West_Front)_Washington_(DC)_October_2016_(30382727226).jpg\">dome close-up, 2016</a>: Ron Cogswell, CC BY 2.0; <a href=\"https://commons.wikimedia.org/wiki/File:2021_storming_of_the_United_States_Capitol_DSC09254-2_(50820534063)_(retouched).jpg\">6 January 2021</a>: Tyler Merbler, CC BY 2.0; <a href=\"https://commons.wikimedia.org/wiki/File:Elevation,_Revised_Dome_Design_1859_(39945653514).jpg\">Elevation, revised dome design, 1859</a>: Thomas U. Walter (Architect of the Capitol), public domain; <a href=\"https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_Construction_of_the_Capitol_Dome_-_1860.jpg\">Construction of the Capitol dome, 1860</a>: Architect of the Capitol, public domain.",
   "layout": "gallery"
 }

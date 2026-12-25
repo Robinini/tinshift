@@ -66,14 +66,21 @@ async function main() {
     spaces,
     controlPoints: points,
     fallbackStrategy: config.fallbackStrategy ?? 'nearest_side',
-    circle: config.circle && config.circle.on !== false ? { radius: config.circle.radius, mode: config.circle.mode ?? 'affine' } : null,
+    circle: config.circle && config.circle.on !== false ? { radius: config.circle.radius, mode: config.circle.mode ?? 'affine', style: config.circle.style } : null,
     channel: `tinmap-${demoId}`,
   });
   window.tinmap = tm; // for the console and the e2e tests
-  for (const o of overlays) {
-    tm.addOverlay(o.url, { from: o.from, geojson: o.geojson, to: o.to, style: o.style, styles: o.styles, densify: o.densify, inSource: o.inSource });
-  }
+  const overlayOptions = (o) => ({ from: o.from, geojson: o.geojson, to: o.to, style: o.style, styles: o.styles, densify: o.densify, inSource: o.inSource });
+  for (const o of overlays) if (o.on !== false) tm.addOverlay(o.url, overlayOptions(o));
   if (only) return;
+
+  // Overlays with a label get a switch (config "on": false = off until ticked).
+  for (const o of overlays) {
+    if (!o.label) continue;
+    const cb = h('input', { type: 'checkbox', checked: o.on !== false });
+    cb.addEventListener('change', () => (cb.checked ? tm.addOverlay(o.url, overlayOptions(o)) : tm.removeOverlay(o.url)));
+    toolbar.append(h('label', { title: o.title ?? '' }, cb, o.label));
+  }
 
   // --- Toolbar ---------------------------------------------------------
   const status = h('span', { className: 'status' });
@@ -103,7 +110,7 @@ async function main() {
     const mode = h('select', {}, h('option', { value: 'affine' }, 'ellipse (local scale)'), h('option', { value: 'exact' }, 'exact shape'));
     mode.value = config.circle.mode ?? 'affine';
     const update = () => {
-      tm.circle = on.checked ? { radius: Number(radius.value), mode: mode.value } : null;
+      tm.circle = on.checked ? { radius: Number(radius.value), mode: mode.value, style: config.circle.style } : null;
       radiusText.textContent = `${radius.value} m`;
       tm.refresh();
     };
