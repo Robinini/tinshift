@@ -124,6 +124,7 @@ function compare(t, tin, points, inverse, label, ambiguousOk = false) {
   let failures = 0;
   let maxErr = 0;
   let ambiguous = 0;
+  let worst = null;
   points.forEach((p, i) => {
     const got = inverse ? t.inverse(p) : t.forward(p);
     const exp = expected[i];
@@ -142,11 +143,12 @@ function compare(t, tin, points, inverse, label, ambiguousOk = false) {
       // cct prints 12 decimals.
       const err = Math.abs(got[k] - exp[k]);
       if (err > 1e-8 && process.env.TINSHIFT_DEBUG) writeFileSync(process.env.TINSHIFT_DEBUG, JSON.stringify({tin, p})), console.error(label, "err", err, "at", p, "proj", exp, "js", got);
+      if (err > maxErr) worst = { p, proj: exp, js: got, projMapsBack: isPreimage(t, exp, p), jsMapsBack: isPreimage(t, got, p) };
       maxErr = Math.max(maxErr, err);
     }
   });
   assert.equal(failures, 0, `${label}: ${failures} null/non-null mismatches`);
-  assert.ok(maxErr < 1e-8, `${label}: max error ${maxErr}`);
+  assert.ok(maxErr < 1e-8, `${label}: max error ${maxErr} ${JSON.stringify(worst)}`);
   return maxErr;
 }
 
