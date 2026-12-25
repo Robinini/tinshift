@@ -13,7 +13,7 @@
   },
   "files": ["src", "LICENSE"],
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test"
   },
   "dependencies": {
     "tinshift": "1.0.0-alpha.0"
