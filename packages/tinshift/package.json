@@ -30,7 +30,7 @@
     "LICENSE-PROJ"
   ],
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test"
   },
   "dependencies": {
     "delaunator": "^5.0.1"
