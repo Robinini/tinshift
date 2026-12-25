@@ -22,7 +22,7 @@ main().catch((e) => {
 
 async function main() {
   const { config, points, overlays, base } = await loadDemo(demoId);
-  document.title = `${config.title} – tinmap`;
+  document.title = `${config.title} – tinshift`;
   header.querySelector('h1').textContent = config.title;
   header.querySelector('p').textContent = config.description ?? '';
   footer.innerHTML = config.attribution ?? '';

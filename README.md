@@ -21,9 +21,12 @@ other angles.
 `npm run dev`, then open http://localhost:5173/:
 
 - **London Underground ↔ OpenStreetMap**: both directions, 5 minutes walk ellipse,
-  OpenStreetMap warped onto the Tube map, GPS position
-- **US Capitol photos**, **Alps from the ISS**, **illustrated ski map**: ready to go, but waiting
-  for their images and control points. See [site/DEMO-DATA.md](site/DEMO-DATA.md)
+  OpenStreetMap warped onto the Tube map, GPS position (OpenLayers)
+- **US Capitol**: seven pictures side by side, no map library; a spot is marked only in the
+  pictures that show it
+- **The Alps from the ISS** ↔ OpenStreetMap (OpenLayers)
+- **Grüsch-Danusa piste map** ↔ OpenStreetMap, with lifts and pistes drawn onto the painting
+  (OpenLayers)
 - Leaflet version, plain HTML version, and the **control point editor**
 
 Publishing: the `Demo site` workflow builds and deploys to GitHub Pages on pushes to `main`. It
@@ -41,5 +44,17 @@ npm run build       # site/dist
 
 ## Licence
 
-BSD-2-Clause. `packages/tinshift` includes code ported from PROJ (MIT), see its README. Demo
-data comes with its own licences (see DEMO-DATA.md).
+BSD-2-Clause. `packages/tinshift` includes code ported from PROJ (MIT), see its README.
+
+## Demo pictures and data: sources and copyright
+
+The pictures and data in `site/public/demos/` are **not** covered by the licence above. Each
+demo folder has a `LICENSE.md` with full details.
+
+| Demo | Source | Retrieved | Licence |
+|---|---|---|---|
+| Ski | Piste map ("Pistenplan") of Grüsch-Danusa, https://www.gruesch-danusa.ch/public/assets/Gruesch-Danusa-Pistenplan-49-3000x3000-80.jpg | 25 Dec 2026 | **© Grüsch-Danusa, all rights reserved.** Not openly licensed. Shown only as an example, with a link to [gruesch-danusa.ch](https://www.gruesch-danusa.ch); it will be removed or replaced on request. |
+| London | Tube map "London Underground Overground DLR Crossrail map.svg", Sameboat and Wikimedians, Wikimedia Commons | 25 Dec 2026 | CC BY-SA 4.0 |
+| Capitol | Seven pictures from Wikimedia Commons: Ron Cogswell (2016), Tyler Merbler (2021), Ralf Roletschek (2012); Thomas U. Walter's dome elevation (1859) and the dome under construction (1860), Architect of the Capitol | 25 Dec 2026 | CC BY 2.0, CC BY-SA 3.0, public domain |
+| Alps | "ISS-57 Swiss Alps mountain range, Europe", NASA, ISS Expedition 57, Wikimedia Commons | 25 Dec 2026 | Public domain |
+| Maps and overlays | OpenStreetMap data (stations, pistes, lifts, places), via the Overpass API | 25 Dec 2026 | © OpenStreetMap contributors, ODbL 1.0 |
