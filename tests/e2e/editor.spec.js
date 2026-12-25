@@ -50,9 +50,11 @@ test('editor: create, drag, name, undo and export a point', async ({ page }) => 
   expect(errors).toEqual([]);
 });
 
-test('editor opens a demo that still needs its images', async ({ page }) => {
+test('editor opens the picture demo (7 pictures, no map) without warnings', async ({ page }) => {
+  const errors = trackErrors(page);
   page.on('dialog', (d) => d.dismiss());
   await page.goto('editor.html?d=capitol');
-  await ready(page, 4);
-  await expect(page.locator('.panel .scale.warn')).toHaveCount(3);
+  await ready(page, 7);
+  await expect(page.locator('.panel .scale.warn')).toHaveCount(0);
+  expect(errors).toEqual([]);
 });

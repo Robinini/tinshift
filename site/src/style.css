@@ -78,3 +78,10 @@ button.primary { background: var(--accent2); color: #fff; border-color: var(--ac
   .editor { grid-template-columns: 1fr; height: auto; }
   .panels { height: auto; grid-auto-rows: 60vh; }
 }
+
+/* picture gallery demo (layout: "gallery"): pictures at a fixed size, side by side */
+.shots { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; align-items: flex-start; padding: 1rem; }
+.shot { margin: 0; position: relative; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 0.4rem; }
+.shot img { display: block; height: clamp(16rem, 40vh, 28rem); width: auto; cursor: crosshair; user-select: none; touch-action: none; }
+@media (max-width: 700px) { .shot img { height: auto; width: calc(100vw - 3rem); } }
+.shot figcaption { font-size: 0.85rem; padding-top: 0.3rem; color: var(--muted); }

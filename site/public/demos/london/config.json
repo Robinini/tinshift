@@ -3,13 +3,41 @@
   "description": "Move the pointer over either map. The circle is a 400 m (≈5 minutes) walk, drawn as it appears on the schematic.",
   "status": "ready",
   "spaces": [
-    { "id": "tube", "type": "image", "title": "Tube map", "url": "tube.svg", "size": [1190.6, 878.7] },
-    { "id": "osm", "type": "map", "title": "OpenStreetMap", "center": [-0.118, 51.512], "zoom": 12 }
+    {
+      "id": "tube",
+      "type": "image",
+      "title": "Tube map",
+      "url": "tube.svg",
+      "size": [
+        2500,
+        1320
+      ]
+    },
+    {
+      "id": "osm",
+      "type": "map",
+      "title": "OpenStreetMap",
+      "center": [
+        -0.118,
+        51.512
+      ],
+      "zoom": 12
+    }
   ],
   "points": "points.json",
   "fallbackStrategy": "nearest_side",
-  "circle": { "radius": 400, "mode": "affine", "label": "5 min walk" },
+  "circle": {
+    "radius": 400,
+    "mode": "affine",
+    "label": "5 min walk"
+  },
   "geolocation": true,
-  "warp": [{ "image": "tube", "map": "osm", "opacity": 0.5 }],
-  "attribution": "Map data © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors. Tube map: placeholder, see the repository README for the licence of the schematic before publishing."
+  "warp": [
+    {
+      "image": "tube",
+      "map": "osm",
+      "opacity": 0.5
+    }
+  ],
+  "attribution": "Map data © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors. Tube map: <a href=\"https://commons.wikimedia.org/wiki/File:London_Underground_Overground_DLR_Crossrail_map.svg\">Sameboat and Wikimedians</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>."
 }

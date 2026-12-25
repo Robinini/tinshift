@@ -8,13 +8,48 @@ test('gallery lists the demos', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-for (const id of ['capitol', 'alps-iss', 'ski']) {
-  test(`${id}: explains the missing data until it is added`, async ({ page }) => {
-    await page.goto(`demo.html?d=${id}`);
-    await expect(page.locator('.notice')).toContainText('control points');
-    await expect(page.locator('.notice a')).toHaveAttribute('href', `editor.html?d=${id}`);
+test('capitol gallery: pictures in place, a spot shows only where it is covered', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto('demo.html?d=capitol');
+  await ready(page, 7);
+  await expect(page.locator('.shot img')).toHaveCount(7);
+  await expect(page.locator('.ol-viewport')).toHaveCount(0); // no map, no zoom
+  /** Hover the pointer over a control point in one picture; return which pictures show a marker. */
+  const hover = async (spaceId, names) => {
+    // Centroid of the named control points (inside the area they cover).
+    const [x, y] = await page.evaluate(
+      ([spaceId, names]) => {
+        const tm = window.tinmap;
+        const cs = names.map((n) => [...tm.points.values()].find((v) => v.name === n).coords.get(spaceId));
+        const c = [0, 1].map((k) => cs.reduce((a, q) => a + q[k], 0) / cs.length);
+        const s = tm.getSpace(spaceId);
+        return s.internalToClient(s.fromData(c));
+      },
+      [spaceId, names],
+    );
+    await page.mouse.move(x, y);
+    return page.evaluate(() =>
+      [...document.querySelectorAll('.shot')].filter((f) => f.querySelector('svg.tinmap-overlay circle')).map((f) => f.dataset.space),
+    );
+  };
+  // The dome above the colonnade is in every picture except the 1860 building site.
+  const dome = ['Attic cornice (centre)', 'Foot of the ribbed dome (left)', 'Foot of the ribbed dome (right)'];
+  expect((await hover('photo2', dome)).sort()).toEqual(['closeup', 'photo1', 'photo3', 'photo4', 'walter']);
+  // The roof towards the House wing is only in the 2016 and 1860 pictures.
+  const wing = ['Centre building roof, south corner', 'House wing, south end of the roof', 'Foot of the colonnade (right)'];
+  expect(await hover('photo2', wing)).toEqual(['build1860']);
+  // The statue's position in Walter's drawing is where it is marked.
+  const p = await page.evaluate(() => {
+    const tm = window.tinmap;
+    const v = [...tm.points.values()].find((q) => q.name === 'Statue of Freedom, top');
+    const c = tm.transform('photo2', 'walter', tm.getSpace('photo2').fromData(v.coords.get('photo2')));
+    return [tm.getSpace('walter').toData(c), v.coords.get('walter')];
   });
-}
+  near(p[0], p[1], 1e-6);
+  await page.mouse.move(1, 1);
+  await expect(page.locator('svg.tinmap-overlay circle')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
 
 /** Move the pointer to a station on the tube space and check the other space. */
 async function checkStation(page, name, otherId, tol) {
@@ -56,5 +91,40 @@ test('plain DOM version (img + inline svg)', async ({ page }) => {
   await checkStation(page, 'Bank', 'geo', 1);
   const overlayCircles = await page.locator('#geo ~ svg.tinmap-overlay circle, figure svg.tinmap-overlay circle').count();
   expect(overlayCircles).toBeGreaterThan(0);
+  expect(errors).toEqual([]);
+});
+
+test('ski demo: piste map and map linked, OSM lifts drawn on the painting', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto('demo.html?d=ski');
+  await ready(page);
+  const keys = await page.evaluate(() => window.tinmap.getSpace('ski').layer.getSource().getFeatures().map((f) => f.get('tinmap:key')));
+  expect(keys.some((k) => k && k.startsWith('overlay:'))).toBe(true);
+  // The bottom of the Vacca lift on the painting is the bottom of the Vacca lift on the map.
+  const p = await page.evaluate(() => {
+    const tm = window.tinmap;
+    const v = [...tm.points.values()].find((q) => q.name === 'Vacca');
+    const c = tm.transform('ski', 'osm', tm.getSpace('ski').fromData(v.coords.get('ski')));
+    return [tm.getSpace('osm').toData(c), v.coords.get('osm')];
+  });
+  near(p[0], p[1], 1e-6);
+  expect(errors).toEqual([]);
+});
+
+test('alps-iss demo: photo and map linked, extrapolates beyond the outer points', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto('demo.html?d=alps-iss');
+  await ready(page);
+  const r = await page.evaluate(() => {
+    const tm = window.tinmap;
+    const iss = tm.getSpace('iss');
+    const v = [...tm.points.values()].find((q) => q.name === 'Konstanz');
+    const c = tm.transform('iss', 'osm', iss.fromData(v.coords.get('iss')));
+    // A corner of the photo outside all control points (fallback nearest_side).
+    const edge = tm.transform('iss', 'osm', iss.fromData([2390, 1590]));
+    return { got: tm.getSpace('osm').toData(c), want: v.coords.get('osm'), edge: edge && tm.getSpace('osm').toData(edge) };
+  });
+  near(r.got, r.want, 1e-6);
+  expect(r.edge).not.toBeNull();
   expect(errors).toEqual([]);
 });

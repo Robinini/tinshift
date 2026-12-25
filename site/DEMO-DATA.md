@@ -37,35 +37,60 @@ Tips:
 
 ## Per demo
 
-### capitol: US Capitol from different angles
-- 3–5 photos (`photo1.jpg` …), for example from Wikimedia Commons. Check each photo's licence and
-  record the author and licence in the `attribution` field of `config.json`.
-- 20–40 points: window corners, column tops, statues, the dome's drum and lantern, stair corners.
-- The `osm` map space lets visitors at the Capitol see their GPS position on the photos.
-  For this, also set the points on the map (the building corners and stairs are visible there).
+### capitol: US Capitol, pictures only
+- `"layout": "gallery"`: the pictures are plain `<img>` elements side by side at a fixed size
+  (no zoom, no map), linked with `DomSpace`. `"fallbackStrategy": "none"`, so a spot is marked
+  only in the pictures whose control points surround it.
+- Seven pictures of the west side (credits in `demos/capitol/LICENSE.md` and on the page): four
+  photos from 2012 to 2021, a close-up of the dome (2016), Thomas U. Walter's 1859 elevation
+  drawing of the dome, and the dome being built in 1860.
+- `points.json`: 28 points placed by eye. 23 are on the dome, from the statue down to the foot of
+  the colonnade, at the centre and at the left and right edges of each level. As the dome is
+  round, edge and centre points are where the outline appears from each viewpoint, not one fixed
+  stone. The 1860 photo has only the colonnade, plus five roof points shared with the 2016
+  photo, so the upper dome and the close-up stay empty there. Walter's drawing shows the east
+  portico under the dome; it has no points, so nothing is shown there.
 
 ### alps-iss: the Alps from the ISS
-- `iss.jpg`: NASA astronaut photography ([eol.jsc.nasa.gov](https://eol.jsc.nasa.gov)) is
-  generally public domain. Credit "Image courtesy of the Earth Science and Remote Sensing Unit,
-  NASA Johnson Space Center".
-- 30–80 points: lake ends and narrows, distinctive peaks, valley junctions, cities.
-  Oblique photos need more points towards the horizon.
+- `iss.jpg`: "ISS-57 Swiss Alps mountain range, Europe" (NASA, public domain), scaled to
+  2400×1600. See `demos/alps-iss/LICENSE.md`.
+- The photo is oblique: Corsica at the top left, the hazy Po valley, the arc of the Alps down to
+  Austria at the bottom, Lake Geneva and Lake Constance on the right of the arc.
+- `points.json` (87 points): 8 placed by hand in the editor, checked against a camera model, plus
+  points computed from that model. The model is a pinhole camera on a spherical Earth (ISS
+  position, altitude, view direction, roll, focal length) fitted to the hand-placed points and four
+  points read off lake ends and capes (Yverdon, Bregenz, Cap Corse, Seeshaupt). It puts the ISS at
+  about 407 km over Bratislava, looking west-south-west, with 6 px RMS error. Lake and coast
+  outlines (Natural Earth) projected with it lie within about 5 px of the photo. The remaining
+  points are towns (positions from OSM Nominatim) projected with the model, leaving out the ISS
+  hardware. Towns near the horizon are less certain. `fallbackStrategy` is `nearest_side`, so the
+  pointer also works beyond the outermost points.
 
-### ski: illustrated piste map
-- `pistemap.jpg`: piste maps are usually copyrighted (by the resort or the painter). Ask for
-  permission, or use an old map that is out of copyright.
-- 30–60 points: summits, lift stations, restaurants, piste junctions.
-- Optional `osm-features.geojson`: export pistes (`piste:type`), lifts (`aerialway`),
-  `natural=peak` and restaurants from overpass-turbo as GeoJSON. They are drawn onto the
-  painting, and the `name` property becomes the label.
+### ski: Grüsch-Danusa piste map
+- `pistenplan.jpg`: the piste map of [Grüsch-Danusa](https://www.gruesch-danusa.ch) (2000×2000,
+  from Grüsch up to Hö Säss). It is copyrighted and not under an open licence. See
+  `demos/ski/LICENSE.md`.
+- 30–60 points: Talstation Grüsch, Mittelstation Cavadura, Bergstation Schwänzelegg, Hö Säss,
+  Alp Rona, Danusa, Adamsch Gada, Herbstgada, Vacca, Teufried, Pendla, Oberhofstübli, the ends of each lift, and piste junctions.
+- `osm-features.geojson`: pistes, lifts, restaurants and places from OpenStreetMap
+  (`scripts/osm-ski.mjs`). They are drawn onto the painting, and the `name` property becomes the label.
 
 ### london
-`points.json` was generated from the original tinmap example (`scripts/london-points.mjs`).
-
-**Licence warning:** `tube.svg` is TfL's copyrighted Tube map ("Online maps are strictly for
-personal use only"). Before publishing the site, replace it with a schematic you may publish
-(a freely licensed one from Wikimedia Commons, or one licensed from TfL) and update the
-`tube` coordinates in `points.json`.
+- `tube.svg`: the full network schematic from Wikimedia Commons by Sameboat (CC BY-SA 4.0).
+  See `demos/london/LICENSE.md`.
+- `stations.geojson`: all rail, Underground, DLR and tram stations in the area from OpenStreetMap.
+  The Overpass query is in the header of `scripts/london-points.mjs`; convert its result with
+  `node scripts/london-points.mjs --stations overpass.json public/demos/london/stations.geojson`.
+- `points.json` is generated:
+  `node scripts/london-points.mjs public/demos/london/tube.svg public/demos/london/stations.geojson public/demos/london/points.json`.
+  Every station symbol on the map (Underground, Overground, DLR, Elizabeth line, trams) is linked
+  by its name. Where names repeat, the nearest OSM station of the right type is used. A station
+  drawn as several nearby symbols becomes one point. Tramlink stops are named by their
+  tooltip (`<title>`) because they have no ids. The tram line is drawn as a straight row, so
+  the street map → Tube direction has folded triangles around Croydon; the stops themselves
+  map exactly. Left out: stations in the "Outside fare
+  zones" box, because the box is a list, not a geographic position, and the planned stations
+  (Castle Green, Surrey Canal, Old Oak Common).
 
 ### selftest
 Generated by `scripts/selftest.mjs` for the automated tests (all combinations of maps,

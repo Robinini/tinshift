@@ -24,8 +24,7 @@ other angles.
 - Leaflet version, plain HTML version, and the **control point editor**
 
 Publishing: the `Demo site` workflow builds and deploys to GitHub Pages on pushes to `main`. It
-needs Settings → Pages → Source: GitHub Actions. **Replace the Tube map first** (it is TfL
-copyright; see DEMO-DATA.md).
+needs Settings → Pages → Source: GitHub Actions. Each demo folder lists the licences of its data.
 
 ## Development
 

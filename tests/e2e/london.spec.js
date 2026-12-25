@@ -84,9 +84,18 @@ test.describe('London demo (OpenLayers)', () => {
       if (inside) {
         await page.waitForFunction(() => window.tinmap.positions.has('geolocation'));
         await expect(page.locator('.toolbar .status')).toContainText('Your location');
+        // On the schematic, the nearest station to Trafalgar Square is one of those around it.
         const tube = await pointerIn(page, 'tube', 'geolocation');
-        expect(tube[0], where).toBeGreaterThan(400); // central part of the map
-        expect(tube[0], where).toBeLessThan(600);
+        const nearest = await page.evaluate((t) => {
+          let best = null;
+          for (const p of window.tinmap.points.values()) {
+            const c = p.coords.get('tube');
+            const d = c && Math.hypot(c[0] - t[0], c[1] - t[1]);
+            if (c && (!best || d < best.d)) best = { d, name: p.name };
+          }
+          return best.name;
+        }, tube);
+        expect(['Charing Cross', 'Embankment', 'Leicester Square', 'Piccadilly Circus'], where).toContain(nearest);
       } else {
         await expect(page.locator('.toolbar .status')).toContainText('outside');
       }

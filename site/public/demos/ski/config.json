@@ -1,16 +1,46 @@
 {
-  "title": "Illustrated ski map ↔ real terrain",
+  "title": "Grüsch-Danusa piste map ↔ real terrain",
   "description": "Point at a piste, lift or restaurant on the painted map to find it on the real map, and the other way round. Peaks, restaurants and pistes from OpenStreetMap are drawn onto the illustration.",
-  "status": "needs-data",
-  "needs": "Needs an illustrated piste map (with permission from the resort or artist, or an old one that is out of copyright) and 30–60 control points: peaks, lift stations, restaurants, piste junctions. Optional overlays: an OpenStreetMap export (GeoJSON) of pistes, lifts, peaks and restaurants in the area, e.g. from overpass-turbo.eu.",
+  "status": "ready",
+  "needs": "Needs control points: lift stations, restaurants, named places and piste junctions, each set on the piste map and on the map (30–60 points). Open the editor to add them.",
   "spaces": [
-    { "id": "ski", "type": "image", "title": "Piste map", "url": "pistemap.jpg" },
-    { "id": "osm", "type": "map", "title": "OpenStreetMap", "center": [7.75, 46.0], "zoom": 13 }
+    {
+      "id": "ski",
+      "type": "image",
+      "title": "Piste map Grüsch-Danusa",
+      "url": "pistenplan.jpg",
+      "size": [
+        2000,
+        2000
+      ]
+    },
+    {
+      "id": "osm",
+      "type": "map",
+      "title": "OpenStreetMap",
+      "center": [
+        9.64612,
+        46.96887
+      ],
+      "zoom": 12.71
+    }
   ],
   "points": "points.json",
   "fallbackStrategy": "nearest_side",
   "geolocation": true,
   "overlays": [
-    { "from": "osm", "url": "osm-features.geojson", "to": ["ski"], "style": { "color": "#0b5", "radius": 5, "width": 2 } }
-  ]
+    {
+      "from": "osm",
+      "url": "osm-features.geojson",
+      "to": [
+        "ski"
+      ],
+      "style": {
+        "color": "#0b5",
+        "radius": 5,
+        "width": 2
+      }
+    }
+  ],
+  "attribution": "Piste map: <a href=\"https://www.gruesch-danusa.ch\">Grüsch-Danusa</a>. Map data © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors."
 }

@@ -3,7 +3,8 @@ import 'ol/ol.css';
 import './style.css';
 import { Tinmap, watchGeolocation } from 'tinmap';
 import { addWarpedLayer } from 'tinmap/ol';
-import { loadDemo, createPanel, createOlSpace, h } from './lib.js';
+import { DomSpace } from 'tinmap/dom';
+import { loadDemo, createPanel, createOlSpace, h, resolveUrl } from './lib.js';
 
 const params = new URLSearchParams(location.search);
 const demoId = params.get('d') ?? 'london';
@@ -39,6 +40,8 @@ async function main() {
     );
     return;
   }
+
+  if (config.layout === 'gallery') return gallery(config, points, base);
 
   if (only) {
     panels.classList.add('single');
@@ -183,4 +186,30 @@ async function main() {
         `x ×${(sc.scaleX / avg).toFixed(2)}, y ×${(sc.scaleY / avg).toFixed(2)}, area ×${(rel * rel).toFixed(2)}.`;
     }
   });
+}
+
+/**
+ * Pictures side by side at a fixed size (no zoom, no map), linked with
+ * DomSpace. A position is shown only in the pictures that cover it.
+ * @param {*} config
+ * @param {*} points
+ * @param {string} base
+ */
+async function gallery(config, points, base) {
+  toolbar.append(h('span', { className: 'status' }, 'Move the pointer over any picture.'));
+  panels.className = 'shots';
+  const imgs = config.spaces.map((sc) => {
+    const img = h('img', { src: resolveUrl(sc.url, base), alt: sc.title ?? sc.id, draggable: 'false' });
+    panels.append(h('figure', { className: 'shot', 'data-space': sc.id }, img, h('figcaption', {}, sc.title ?? sc.id)));
+    return img;
+  });
+  await Promise.all(imgs.map((img) => img.decode()));
+  const spaces = config.spaces.map((sc, i) => new DomSpace({ id: sc.id, name: sc.title, element: imgs[i], size: sc.size }));
+  const tm = new Tinmap({
+    spaces,
+    controlPoints: points,
+    fallbackStrategy: config.fallbackStrategy ?? 'none',
+    channel: `tinmap-${demoId}`,
+  });
+  window.tinmap = tm; // for the console and the e2e tests
 }

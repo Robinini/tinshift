@@ -1,15 +1,81 @@
 {
-  "title": "US Capitol from different angles",
-  "description": "Point at a feature in one photo to see it in the others. Photos without a feature visible simply show nothing for it.",
-  "status": "needs-data",
-  "needs": "Needs 3–5 freely licensed photos of the Capitol's west front from different angles (e.g. public domain photos by the Architect of the Capitol, or CC-licensed photos of 6 January 2021 from Wikimedia Commons), plus 20–40 control points per photo (window corners, columns, statues, dome features). Points only need to be set in the photos where they are visible. An OpenStreetMap panel of the Capitol grounds can be added so your location is shown if you are there.",
+  "title": "US Capitol: photos, a drawing and a building site",
+  "description": "Point anywhere on any picture: the same spot is marked in all the others. Pictures that do not show that spot stay empty – the close-up only covers the top of the dome, and in 1860 the dome had not been built above the colonnade.",
+  "status": "ready",
   "spaces": [
-    { "id": "photo1", "type": "image", "title": "Photo 1", "url": "photo1.jpg" },
-    { "id": "photo2", "type": "image", "title": "Photo 2", "url": "photo2.jpg" },
-    { "id": "photo3", "type": "image", "title": "Photo 3", "url": "photo3.jpg" },
-    { "id": "osm", "type": "map", "title": "OpenStreetMap", "center": [-77.0091, 38.8899], "zoom": 18 }
+    {
+      "id": "photo2",
+      "type": "image",
+      "title": "West front, 2016",
+      "url": "photo2.jpg",
+      "size": [
+        2400,
+        1400
+      ]
+    },
+    {
+      "id": "photo1",
+      "type": "image",
+      "title": "6 January 2021",
+      "url": "photo1.jpg",
+      "size": [
+        2400,
+        1472
+      ]
+    },
+    {
+      "id": "closeup",
+      "type": "image",
+      "title": "Dome close-up, 2016",
+      "url": "closeup.jpg",
+      "size": [
+        1600,
+        1291
+      ]
+    },
+    {
+      "id": "walter",
+      "type": "image",
+      "title": "Thomas U. Walter, dome design, 1859",
+      "url": "walter.jpg",
+      "size": [
+        1000,
+        1747
+      ]
+    },
+    {
+      "id": "build1860",
+      "type": "image",
+      "title": "The dome being built, 1860",
+      "url": "build1860.jpg",
+      "size": [
+        1536,
+        1154
+      ]
+    },
+    {
+      "id": "photo3",
+      "type": "image",
+      "title": "From the north-west, 2012",
+      "url": "photo3.jpg",
+      "size": [
+        2400,
+        1349
+      ]
+    },
+    {
+      "id": "photo4",
+      "type": "image",
+      "title": "From the Reflecting Pool, 2012",
+      "url": "photo4.jpg",
+      "size": [
+        2400,
+        1594
+      ]
+    }
   ],
   "points": "points.json",
   "fallbackStrategy": "none",
-  "geolocation": true
+  "attribution": "Pictures (Wikimedia Commons): <a href=\"https://commons.wikimedia.org/wiki/File:%27Area_Closed%27_--_West_Front_of_the_U.S._Capitol_Washington_(DC)_October_2016_(29766575073).jpg\">West front, 2016</a> and <a href=\"https://commons.wikimedia.org/wiki/File:Restored_Dome_of_the_U.S._Capitol_(West_Front)_Washington_(DC)_October_2016_(30382727226).jpg\">dome close-up, 2016</a>: Ron Cogswell, CC BY 2.0; <a href=\"https://commons.wikimedia.org/wiki/File:2021_storming_of_the_United_States_Capitol_DSC09254-2_(50820534063)_(retouched).jpg\">6 January 2021</a>: Tyler Merbler, CC BY 2.0; <a href=\"https://commons.wikimedia.org/wiki/File:Elevation,_Revised_Dome_Design_1859_(39945653514).jpg\">Elevation, revised dome design, 1859</a>: Thomas U. Walter (Architect of the Capitol), public domain; <a href=\"https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_Construction_of_the_Capitol_Dome_-_1860.jpg\">Construction of the Capitol dome, 1860</a>: Architect of the Capitol, public domain; <a href=\"https://commons.wikimedia.org/wiki/File:12-07-13-washington-by-RalfR-10.jpg\">From the north-west, 2012</a> and <a href=\"https://commons.wikimedia.org/wiki/File:12-07-13-washington-by-RalfR-50.jpg\">from the Reflecting Pool, 2012</a>: Ralf Roletschek, CC BY-SA 3.0.",
+  "layout": "gallery"
 }
