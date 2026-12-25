@@ -107,6 +107,13 @@ function targetQueryPoints(rand, tin, n) {
   return queryPoints(rand, { ...tin, vertices: tin.vertices.map((v) => [v[2], v[3]]) }, n);
 }
 
+const strict = new WeakMap();
+/** The same TIN without fallback (null outside the triangles). */
+function strictOf(tin) {
+  if (!strict.has(tin)) strict.set(tin, TinShift.fromJSON({ ...tin, fallback_strategy: 'none' }, { cache: false }));
+  return strict.get(tin);
+}
+
 /** Does `src` map forward to `p` (i.e. is it a valid inverse of p)? */
 function isPreimage(t, src, p) {
   const f = t.forward(src);
@@ -114,10 +121,14 @@ function isPreimage(t, src, p) {
 }
 
 /**
- * @param {boolean} [ambiguousOk=false] Where folded triangles overlap, a
- *     target point has several valid inverses, and which one PROJ returns
- *     depends on its search order (it differs between machines). Accept
- *     a different answer there if both PROJ's and ours map back onto p.
+ * @param {boolean} [ambiguousOk=false] With folded triangles some answers
+ *     are not unique, and which one PROJ returns depends on its search
+ *     order and on floating-point rounding (it differs between machines):
+ *     - inside overlapping triangles there are several valid inverses
+ *       (accepted if both PROJ's and ours map back onto p);
+ *     - outside all triangles (fallback), several sides can be equally
+ *       near (accepted if p is outside the triangles).
+ *     Points inside non-overlapping triangles must match exactly.
  */
 function compare(t, tin, points, inverse, label, ambiguousOk = false) {
   const expected = cct(tin, points, inverse);
@@ -128,7 +139,10 @@ function compare(t, tin, points, inverse, label, ambiguousOk = false) {
   points.forEach((p, i) => {
     const got = inverse ? t.inverse(p) : t.forward(p);
     const exp = expected[i];
-    if (ambiguousOk && got && exp && Math.hypot(got[0] - exp[0], got[1] - exp[1]) > 1e-8 && isPreimage(t, got, p) && isPreimage(t, exp, p)) {
+    if (
+      ambiguousOk && got && exp && Math.hypot(got[0] - exp[0], got[1] - exp[1]) > 1e-8 &&
+      ((isPreimage(t, got, p) && isPreimage(t, exp, p)) || strictOf(tin).inverse(p) === null)
+    ) {
       ambiguous++;
       return;
     }
@@ -148,6 +162,7 @@ function compare(t, tin, points, inverse, label, ambiguousOk = false) {
     }
   });
   assert.equal(failures, 0, `${label}: ${failures} null/non-null mismatches`);
+  assert.ok(ambiguous <= points.length * 0.05, `${label}: ${ambiguous} ambiguous points (more than 5 %)`);
   assert.ok(maxErr < 1e-8, `${label}: max error ${maxErr} ${JSON.stringify(worst)}`);
   return maxErr;
 }
