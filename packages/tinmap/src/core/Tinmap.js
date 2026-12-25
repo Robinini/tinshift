@@ -565,6 +565,8 @@ export class Tinmap extends EventTarget {
    * @param {Array<string>} [options.to] Target space ids (default: all others).
    * @param {boolean} [options.inSource=false] Also draw it in the source space.
    * @param {import('./Space.js').DrawStyle} [options.style]
+   * @param {Object<string, import('./Space.js').DrawStyle>} [options.styles]
+   *     Per-space changes to the style, e.g. `{ski: {showNames: false}}`.
    * @param {number} [options.densify]
    * @param {boolean} [options.strict=true] Drop parts outside the TIN.
    */
@@ -594,7 +596,7 @@ export class Tinmap extends EventTarget {
       } else if (!o.to || o.to.includes(s.id)) {
         fc = this.transformGeoJSON(o.from, s.id, o.geojson, { densify: o.densify, strict: o.strict ?? true });
       }
-      s.draw('overlay:' + key, fc, o.style);
+      s.draw('overlay:' + key, fc, { ...o.style, ...o.styles?.[s.id] });
     }
   }
 

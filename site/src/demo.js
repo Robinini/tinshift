@@ -42,6 +42,7 @@ async function main() {
   }
 
   if (config.layout === 'gallery') return gallery(config, points, base);
+  if (!only) toolbar.append(h('span', { className: 'tag lib', title: 'This page uses OpenLayers. See also the Leaflet and plain HTML versions.' }, 'OpenLayers'));
 
   if (only) {
     panels.classList.add('single');
@@ -65,12 +66,12 @@ async function main() {
     spaces,
     controlPoints: points,
     fallbackStrategy: config.fallbackStrategy ?? 'nearest_side',
-    circle: config.circle ? { radius: config.circle.radius, mode: config.circle.mode ?? 'affine' } : null,
+    circle: config.circle && config.circle.on !== false ? { radius: config.circle.radius, mode: config.circle.mode ?? 'affine' } : null,
     channel: `tinmap-${demoId}`,
   });
   window.tinmap = tm; // for the console and the e2e tests
   for (const o of overlays) {
-    tm.addOverlay(o.url, { from: o.from, geojson: o.geojson, to: o.to, style: o.style, densify: o.densify, inSource: o.inSource });
+    tm.addOverlay(o.url, { from: o.from, geojson: o.geojson, to: o.to, style: o.style, styles: o.styles, densify: o.densify, inSource: o.inSource });
   }
   if (only) return;
 
@@ -96,7 +97,7 @@ async function main() {
   // Circle (e.g. 5 minutes walk).
   if (config.circle) {
     const label = config.circle.label ?? 'Circle';
-    const on = h('input', { type: 'checkbox', checked: true });
+    const on = h('input', { type: 'checkbox', checked: config.circle.on !== false });
     const radius = h('input', { type: 'range', min: 50, max: config.circle.max ?? 3000, step: 50, value: config.circle.radius });
     const radiusText = h('span', {}, `${config.circle.radius} m`);
     const mode = h('select', {}, h('option', { value: 'affine' }, 'ellipse (local scale)'), h('option', { value: 'exact' }, 'exact shape'));
@@ -196,7 +197,10 @@ async function main() {
  * @param {string} base
  */
 async function gallery(config, points, base) {
-  toolbar.append(h('span', { className: 'status' }, 'Move the pointer over any picture.'));
+  toolbar.append(
+    h('span', { className: 'tag lib', title: 'Plain <img> elements linked with tinmap/dom (DomSpace)' }, 'no map library'),
+    h('span', { className: 'status' }, 'Move the pointer over any picture.'),
+  );
   panels.className = 'shots';
   const imgs = config.spaces.map((sc) => {
     const img = h('img', { src: resolveUrl(sc.url, base), alt: sc.title ?? sc.id, draggable: 'false' });

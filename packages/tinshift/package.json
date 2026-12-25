@@ -39,7 +39,7 @@
   "license": "BSD-2-Clause AND MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Robinini/tinmap.git",
+    "url": "git+https://github.com/Robinini/tinshift.git",
     "directory": "packages/tinshift"
   },
   "engines": {

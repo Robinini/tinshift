@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
 // Relative base so the built site works under any path (e.g. GitHub Pages
-// at https://<user>.github.io/tinmap/).
+// at https://<user>.github.io/tinshift/).
 export default defineConfig({
   base: './',
   build: {

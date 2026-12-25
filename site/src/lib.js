@@ -12,10 +12,12 @@ import { OlMapSpace, OlImageSpace } from 'tinmap/ol';
  *   ],
  *   points: "points.json",              // {"points": {id: {name, <spaceId>: [x, y]}}}
  *   fallbackStrategy: "nearest_side",
- *   circle: {radius: 400, mode: "affine", label: "5 min walk"},
+ *   circle: {radius: 400, mode: "affine", label: "5 min walk", on: true},  // on: false = off until ticked
  *   geolocation: true,
  *   warp: [{image: "tube", map: "osm", opacity: 0.5}],
- *   overlays: [{from: "osm", url: "pistes.geojson", to: ["ski"], style: {...}}]
+ *   overlays: [{from: "osm", url: "pistes.geojson", to: ["ski"], inSource: true,
+ *               style: {...}, styles: {ski: {showNames: false}}}],  // styles: per-space changes
+ *   layout: "gallery"                   // pictures only, fixed size, no map (DomSpace)
  * }
  */
 

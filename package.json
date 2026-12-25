@@ -1,5 +1,5 @@
 {
-  "name": "tinmap-monorepo",
+  "name": "tinshift-monorepo",
   "private": true,
   "type": "module",
   "workspaces": [

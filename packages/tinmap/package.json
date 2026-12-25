@@ -28,5 +28,5 @@
   },
   "author": "Robin Dainton",
   "license": "BSD-2-Clause",
-  "repository": { "type": "git", "url": "git+https://github.com/Robinini/tinmap.git", "directory": "packages/tinmap" }
+  "repository": { "type": "git", "url": "git+https://github.com/Robinini/tinshift.git", "directory": "packages/tinmap" }
 }

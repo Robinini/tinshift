@@ -57,7 +57,9 @@ button.primary { background: var(--accent2); color: #fff; border-color: var(--ac
 .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .card h2 { margin: 0; font-size: 1.1rem; }
 .card p { margin: 0; color: var(--muted); flex: 1; }
-.card .tag { align-self: flex-start; font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 99px; background: #eef; }
+.card p.tags { flex: 0; display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.tag { align-self: flex-start; font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 99px; background: #eef; color: var(--fg, #222); }
+.tag.lib { background: #e8f5e9; }
 .card .tag.wip { background: #fff3cd; }
 .intro { max-width: 80rem; margin: 0 auto; padding: 1rem 1rem 0; }
 .intro p { max-width: 50rem; }

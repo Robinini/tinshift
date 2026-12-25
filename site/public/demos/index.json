@@ -4,28 +4,32 @@
     "title": "London Underground ↔ OpenStreetMap",
     "kind": "schematic ↔ map",
     "status": "ready",
-    "description": "Point at the Tube map to see the real place, or at the street map to see it on the Tube map. Shows the 5 minutes walk circle as an ellipse and can bend the street map to fit the schematic."
+    "description": "Point at the Tube map to see the real place, or at the street map to see it on the Tube map. Shows the 5 minutes walk circle as an ellipse and can bend the street map to fit the schematic.",
+    "library": "OpenLayers"
   },
   {
     "id": "capitol",
     "title": "US Capitol: photos, a drawing and a building site",
     "kind": "pictures ↔ pictures",
     "status": "ready",
-    "description": "Seven pictures of the Capitol side by side: photos from 2012 to 2021, a close-up of the dome, Walter’s 1859 drawing and the dome being built in 1860. Point at one and the spot is marked in all the others that show it."
+    "description": "Seven pictures of the Capitol side by side: photos from 2012 to 2021, a close-up of the dome, Walter’s 1859 drawing and the dome being built in 1860. Point at one and the spot is marked in all the others that show it.",
+    "library": "no map library"
   },
   {
     "id": "alps-iss",
     "title": "The Alps from the ISS",
     "kind": "photo ↔ map",
     "status": "ready",
-    "description": "A NASA astronaut photo of the Alps (ISS Expedition 57) linked with OpenStreetMap in both directions. In the Alps? See where you are on the photo."
+    "description": "A NASA astronaut photo of the Alps (ISS Expedition 57) linked with OpenStreetMap in both directions. In the Alps? See where you are on the photo.",
+    "library": "OpenLayers"
   },
   {
     "id": "ski",
     "title": "Grüsch-Danusa piste map ↔ real terrain",
     "kind": "illustration ↔ map",
     "status": "ready",
-    "description": "The illustrated piste map of Grüsch-Danusa linked to the real map: lifts, pistes and restaurants from OpenStreetMap drawn onto the illustration, and back."
+    "description": "The illustrated piste map of Grüsch-Danusa linked to the real map: lifts, pistes and restaurants from OpenStreetMap drawn onto the illustration, and back.",
+    "library": "OpenLayers"
   },
   {
     "id": "leaflet",
@@ -33,7 +37,8 @@
     "title": "Leaflet version",
     "kind": "Leaflet adapter",
     "status": "ready",
-    "description": "The London demo using Leaflet instead of OpenLayers."
+    "description": "The London demo using Leaflet instead of OpenLayers.",
+    "library": "Leaflet"
   },
   {
     "id": "plain",
@@ -41,7 +46,8 @@
     "title": "No map library",
     "kind": "plain HTML / SVG",
     "status": "ready",
-    "description": "tinmap on a plain web page: an <img> and an inline <svg>, no map library."
+    "description": "tinmap on a plain web page: an <img> and an inline <svg>, no map library.",
+    "library": "no map library"
   },
   {
     "id": "editor",
@@ -49,6 +55,7 @@
     "title": "Control point editor",
     "kind": "tool",
     "status": "ready",
-    "description": "Create your own: load maps and images, click matching points, check the triangles, and export the control points (or PROJ TIN JSON)."
+    "description": "Create your own: load maps and images, click matching points, check the triangles, and export the control points (or PROJ TIN JSON).",
+    "library": "OpenLayers"
   }
 ]

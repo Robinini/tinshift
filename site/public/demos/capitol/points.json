@@ -339,7 +339,7 @@
     548.0
    ],
    "photo4": [
-    969.0,
+    958.0,
     623.0
    ]
   },
@@ -366,8 +366,8 @@
     548.0
    ],
    "photo4": [
-    1266.0,
-    622.0
+    1274.0,
+    623.0
    ]
   },
   "balustrade": {
@@ -375,10 +375,6 @@
    "walter": [
     500.0,
     856.0
-   ],
-   "closeup": [
-    792.0,
-    1192.0
    ],
    "photo2": [
     1116.0,
@@ -420,8 +416,8 @@
     611.0
    ],
    "photo4": [
-    959.0,
-    686.0
+    971.0,
+    688.0
    ]
   },
   "balustrade_r": {
@@ -447,8 +443,8 @@
     611.0
    ],
    "photo4": [
-    1295.0,
-    687.0
+    1261.0,
+    688.0
    ]
   },
   "colonnade_top": {
@@ -532,29 +528,6 @@
     490.0
    ]
   },
-  "colonnade_base": {
-   "name": "Foot of the colonnade (centre)",
-   "walter": [
-    500.0,
-    1053.0
-   ],
-   "photo2": [
-    1116.0,
-    492.0
-   ],
-   "photo3": [
-    1206.0,
-    697.0
-   ],
-   "photo4": [
-    1116.0,
-    791.0
-   ],
-   "build1860": [
-    732.0,
-    540.0
-   ]
-  },
   "colonnade_base_l": {
    "name": "Foot of the colonnade (left)",
    "walter": [
@@ -614,20 +587,12 @@
    "photo2": [
     760.0,
     528.0
-   ],
-   "build1860": [
-    554.0,
-    537.0
    ]
   },
   "roof_lantern_s": {
    "name": "Roof lantern, south side",
    "photo2": [
     1472.0,
-    537.0
-   ],
-   "build1860": [
-    905.0,
     537.0
    ]
   },
@@ -651,6 +616,10 @@
    "build1860": [
     852.0,
     558.0
+   ],
+   "photo1": [
+    1728.0,
+    622.0
    ]
   },
   "house_wing_end": {
@@ -662,6 +631,61 @@
    "build1860": [
     1262.0,
     572.0
+   ]
+  },
+  "bay_s_pediment": {
+   "name": "South bay of the centre, window pediment",
+   "photo2": [
+    1350.5,
+    633.0
+   ],
+   "photo1": [
+    1670.0,
+    749.0
+   ]
+  },
+  "bay_s_window": {
+   "name": "South bay of the centre, upper window",
+   "photo2": [
+    1350.5,
+    598.0
+   ],
+   "photo1": [
+    1668.0,
+    710.5
+   ]
+  },
+  "portico_s_capital": {
+   "name": "Centre portico, outer south capital",
+   "photo2": [
+    1290.0,
+    574.0
+   ],
+   "photo1": [
+    1610.0,
+    662.0
+   ]
+  },
+  "connector_s_roof": {
+   "name": "South connecting block, roof by the centre",
+   "photo2": [
+    1403.0,
+    569.0
+   ],
+   "photo1": [
+    1733.0,
+    710.5
+   ]
+  },
+  "senate_wing_corner": {
+   "name": "Senate wing, roof corner towards the centre",
+   "photo2": [
+    472.0,
+    572.0
+   ],
+   "photo3": [
+    720.0,
+    680.0
    ]
   }
  }

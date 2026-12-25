@@ -1,6 +1,9 @@
-# tinmap
+# tinshift
 
-Link positions between maps, schematics, illustrations and photos. Point at a station on the
+A JavaScript port of PROJ's [`+proj=tinshift`](https://proj.org/en/stable/operations/transformations/tinshift.html),
+and **tinmap**, built on it. Demos: https://robinini.github.io/tinshift/
+
+tinmap links positions between maps, schematics, illustrations and photos. Point at a station on the
 Tube map and see it on the street map. Point at a lift on a painted piste map and see it on the
 real terrain. Point at a window in one photo of a building and see it in photos taken from
 other angles.

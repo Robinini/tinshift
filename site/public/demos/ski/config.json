@@ -2,7 +2,6 @@
   "title": "Grüsch-Danusa piste map ↔ real terrain",
   "description": "Point at a piste, lift or restaurant on the painted map to find it on the real map, and the other way round. Peaks, restaurants and pistes from OpenStreetMap are drawn onto the illustration.",
   "status": "ready",
-  "needs": "Needs control points: lift stations, restaurants, named places and piste junctions, each set on the piste map and on the map (30–60 points). Open the editor to add them.",
   "spaces": [
     {
       "id": "ski",
@@ -39,6 +38,12 @@
         "color": "#0b5",
         "radius": 5,
         "width": 2
+      },
+      "inSource": true,
+      "styles": {
+        "ski": {
+          "showNames": false
+        }
       }
     }
   ],
