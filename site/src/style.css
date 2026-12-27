@@ -1,23 +1,42 @@
+@import '@fontsource/quattrocento-sans/400.css';
+@import '@fontsource/quattrocento-sans/700.css';
 :root {
-  --fg: #1b1b1f;
-  --muted: #5d5d66;
-  --line: #d9d9e0;
-  --bg: #f6f6f8;
-  --accent: #dc241f; /* roundel red */
-  --accent2: #0019a8;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Like the OpenLayers site (--ol-* variables in ol.css, Quattrocento Sans). */
+  --fg: #333;
+  --muted: #666;
+  --line: #ddd;
+  --bg: #fff;
+  --code-bg: #f5f5f5;
+  --accent: #00aaff;
+  --accent2: #0088cc;
+  --nav: #333;
+  font-family: 'Quattrocento Sans', system-ui, sans-serif;
+  font-size: 16px;
   color: var(--fg);
   background: var(--bg);
 }
+/* The London example keeps the look of the Tube map. */
+.theme-tube {
+  --fg: #1b1b1f;
+  --muted: #5d5d66;
+  --line: #d9d9e0;
+  --accent: #dc241f; /* roundel red */
+  --accent2: #0019a8;
+  --nav: #0019a8;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
 * { box-sizing: border-box; }
 body { margin: 0; }
-a { color: var(--accent2); }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
 header.top {
   display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
-  padding: 0.6rem 1rem; background: #fff; border-bottom: 1px solid var(--line);
+  padding: 0.6rem 1rem; background: var(--nav); color: #fff;
 }
+header.top a { color: #fff; }
+header.top p { color: #ccc !important; }
 header.top h1 { font-size: 1.15rem; margin: 0; }
-header.top .logo { font-weight: 800; color: var(--accent); text-decoration: none; }
+header.top .logo { font-weight: 700; font-size: 1.4rem; color: #fff; text-decoration: none; }
 header.top p { margin: 0; color: var(--muted); font-size: 0.9rem; flex: 1 1 20rem; }
 .toolbar {
   display: flex; gap: 0.6rem 1.2rem; flex-wrap: wrap; align-items: center;
@@ -54,14 +73,17 @@ button.primary { background: var(--accent2); color: #fff; border-color: var(--ac
 
 /* gallery */
 .gallery { display: grid; gap: 1rem; padding: 1rem; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); max-width: 80rem; margin: 0 auto; }
-.card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .card h2 { margin: 0; font-size: 1.1rem; }
 .card p { margin: 0; color: var(--muted); flex: 1; }
 .card p.tags { flex: 0; display: flex; gap: 0.35rem; flex-wrap: wrap; }
-.tag { align-self: flex-start; font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 99px; background: #eef; color: var(--fg, #222); }
+.tag { align-self: flex-start; font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 4px; background: #e6f6ff; color: var(--fg, #222); }
 .tag.lib { background: #e8f5e9; }
 .card .tag.wip { background: #fff3cd; }
 .intro { max-width: 80rem; margin: 0 auto; padding: 1rem 1rem 0; }
+.intro input[type='search'] { font: inherit; padding: 0.35rem 0.6rem; width: min(100%, 24rem); border: 1px solid var(--line); border-radius: 4px; }
+.card h2 a { color: var(--fg); }
+.card[hidden] { display: none; }
 .intro p { max-width: 50rem; }
 
 /* editor */
@@ -87,3 +109,34 @@ button.primary { background: var(--accent2); color: #fff; border-color: var(--ac
 .shot img { display: block; height: clamp(16rem, 40vh, 28rem); width: auto; cursor: crosshair; user-select: none; touch-action: none; }
 @media (max-width: 700px) { .shot img { height: auto; width: calc(100vw - 3rem); } }
 .shot figcaption { font-size: 0.85rem; padding-top: 0.3rem; color: var(--muted); }
+
+/* example pages (examples/*.html, frame from build/examples.js), like the OpenLayers examples */
+.navbar { display: flex; align-items: center; gap: 1.5rem; padding: 0 1rem; height: 54px; background: var(--nav); }
+.navbar .brand { color: #fff; font-weight: 700; font-size: 1.6rem; text-decoration: none; }
+.navbar nav { margin-left: auto; display: flex; gap: 1.2rem; }
+.navbar nav a { color: #fff; }
+.navbar a:hover { color: var(--accent); text-decoration: none; }
+.theme-tube .navbar a:hover { color: #fff; text-decoration: underline; }
+.container { max-width: 1400px; margin: 0 auto; padding: 0 1rem 2rem; }
+.container h4.title { font-size: 1.5rem; margin: 1.2rem 0 0.4rem; }
+.container h5 { display: flex; gap: 0.5rem; align-items: baseline; font-size: 1rem; margin: 0 0 0.3rem; }
+.container h5 .scale { margin-left: auto; font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+p.tags { display: flex; gap: 0.3rem; flex-wrap: wrap; margin: 0 0 0.6rem; }
+.badge { font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 4px; background: var(--accent2); color: #fff; }
+p.description { max-width: 60rem; margin: 0 0 1rem; }
+.map { border: 1px solid var(--line); background: #fff; }
+.controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; padding: 0.6rem 0; font-size: 0.95rem; }
+.controls label { display: inline-flex; align-items: center; gap: 0.35rem; }
+.controls input[type='search'], .controls select { padding: 0.25rem 0.4rem; font: inherit; }
+.controls #status { color: var(--muted); }
+.credits { font-size: 0.8rem; color: var(--muted); }
+.sources { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.source-heading { display: flex; justify-content: space-between; align-items: center; font-weight: 700; padding: 0.3rem 0; }
+.source-heading .copy { font-size: 0.8rem; padding: 0.1rem 0.6rem; }
+.source pre { margin: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--code-bg); max-height: 40rem; overflow: auto; }
+.source pre code.hljs { background: none; font-size: 0.82rem; line-height: 1.45; padding: 0.8rem 1rem; }
+details.help { margin: 0.5rem 0 0; max-width: 60rem; font-size: 0.92rem; border-left: 3px solid #d9534f; padding: 0.2rem 0.8rem; background: #fafafa; }
+details.help summary { cursor: pointer; font-weight: 700; }
+.container .edit-link { margin: -0.5rem 0 0.8rem; font-size: 0.9rem; }
+a.version { color: #bbb !important; font-size: 0.8rem; margin-left: -1rem; align-self: center; text-decoration: none; }
+header.top a.version { margin-left: -0.6rem; }

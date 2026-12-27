@@ -59,18 +59,19 @@ export class OlImageSpace extends OlSpace {
     const extent = [0, 0, size[0], size[1]];
     const projection = OlImageSpace.createProjection(options.id, size);
     const svgScale = options.svgScale ?? 3;
+    // SVGs without width/height get a default intrinsic size (e.g. 300x150)
+    // in <img>, which breaks the extent; give them an explicit size from the
+    // viewBox.
+    const imageLoadFunction = isSvg(options.url)
+      ? (/** @type {*} */ image, /** @type {string} */ src) => loadSvgSized(/** @type {HTMLImageElement} */ (image.getImage()), src, svgScale)
+      : undefined;
     const imageLayer = new ImageLayer({
       source: new Static({
         url: options.url,
         projection,
         imageExtent: extent,
         attributions: options.attributions,
-        // SVGs without width/height get a default intrinsic size (e.g.
-        // 300x150) in <img>, which breaks the extent; give them an explicit
-        // size from the viewBox.
-        imageLoadFunction: isSvg(options.url)
-          ? (image, src) => loadSvgSized(/** @type {HTMLImageElement} */ (image.getImage()), src, svgScale)
-          : undefined,
+        imageLoadFunction,
       }),
     });
     const map =
@@ -94,6 +95,10 @@ export class OlImageSpace extends OlSpace {
     this.projection = projection;
     /** @type {ImageLayer<Static>} */
     this.imageLayer = imageLayer;
+    /** @type {string} */
+    this.url = options.url;
+    /** Used to load the picture (e.g. for warping it onto a map). @type {function(*, string): void|undefined} */
+    this.imageLoadFunction = imageLoadFunction;
     /** @private @type {function(): void|undefined} */
     this.autoFit_ = undefined;
     this.fit();

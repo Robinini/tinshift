@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>The Alps from the ISS</title>
+    <meta name="description" content="An astronaut photo of the Alps linked with OpenStreetMap in both directions. Point at a peak, lake or valley in either view. The street map can also be bent onto the photo. If you are in the area, show your own location on the photo." />
+    <meta name="tags" content="photo, OpenStreetMap, warp, geolocation, OlImageSpace" />
+    <meta name="triangles-help" content="off" />
+    <style>
+      .maps { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .map { height: 60vh; min-height: 380px; }
+      @media (max-width: 800px) { .maps { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="maps">
+      <div><h5>Photo from the ISS</h5><div id="iss" class="map"></div></div>
+      <div><h5>OpenStreetMap</h5><div id="osm" class="map"></div></div>
+    </div>
+    <form class="controls">
+      <label><input id="warp" type="checkbox" /> OpenStreetMap on the photo</label>
+      <label><input id="triangles" type="checkbox" /> Triangles</label>
+      <button id="locate" type="button">My location</button>
+      <span id="status"></span>
+    </form>
+    <p class="credits">
+      Photo: NASA, ISS Expedition 57 (<a href="https://commons.wikimedia.org/wiki/File:ISS-57_Swiss_Alps_mountain_range,_Europe.jpg">Wikimedia Commons</a>), public domain.
+    </p>
+    <script type="module" src="./alps-iss.js"></script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+/* Control point editor only. */
+.side .point-buttons { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+.side .point-buttons .primary { margin-right: auto; font-weight: 600; }
+.drop-overlay {
+  position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 25, 168, 0.12); border: 4px dashed var(--accent2, #0019a8); pointer-events: none;
+}
+.drop-overlay[hidden] { display: none; }
+.drop-overlay div {
+  padding: 1rem 1.5rem; border-radius: 8px; background: #fff; color: var(--accent2, #0019a8);
+  font-size: 1.1rem; font-weight: 600; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Project settings: grouped, spaced form rows. */
+.side .project { gap: 0; }
+.side .project summary { cursor: pointer; font-weight: 700; padding: 0.15rem 0; }
+.side .project[open] summary { margin-bottom: 0.6rem; }
+.side .project .group { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.7rem 0; border-top: 1px solid #eee; }
+.side .project .row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 0.6rem; }
+.side .project .row > span { color: var(--muted); }
+.side .project input[type='text'], .side .project select { width: 100%; padding: 0.35rem 0.5rem; font: inherit; border: 1px solid var(--line); border-radius: 4px; }
+.side .project input[type='file'] { width: 100%; font-size: 0.85rem; }
+.side .project .status { line-height: 1.35; }
+.side .project .actions { display: flex; justify-content: flex-end; }
+.side .project .reset { align-self: flex-start; margin-top: 0.7rem; }
+
+/* Hints inside the picture area. */
+.panels > .placeholder.empty { grid-column: 1 / -1; align-self: center; justify-self: center; max-width: 34rem; border: 3px dashed var(--line); border-radius: 8px; padding: 2rem; }
+.panel .view .placeholder { position: absolute; inset: 15% 10% auto; z-index: 5; pointer-events: none; background: rgba(255, 255, 255, 0.92); border: 2px dashed var(--line); border-radius: 8px; padding: 1rem 1.2rem; }
+.placeholder { display: flex; flex-direction: column; gap: 0.6rem; text-align: center; color: var(--muted); line-height: 1.4; }
+.placeholder strong { font-size: 1.2rem; color: var(--fg); }
+.placeholder .note { font-size: 0.85rem; padding-top: 0.6rem; border-top: 1px solid var(--line); }
+.toolbar .saved { margin-left: auto; }
+
+header.top #project { font: inherit; font-size: 0.9rem; padding: 0.2rem 0.4rem; border-radius: 4px; }
+
+/* Points list: header stays visible; picture names wrap. */
+.side .list thead th { position: sticky; top: 0; z-index: 1; background: #fff; box-shadow: inset 0 -1px 0 var(--line); vertical-align: bottom; }
+.side .list th.space { font-size: 0.72rem; font-weight: 600; line-height: 1.15; max-width: 5.5rem; white-space: normal; text-align: center; }
+.side .list td:not(:first-child) { text-align: center; }
+/* Marker legend. */
+.side .legend { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.8rem; color: var(--muted); }
+.side .legend .dot { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; margin-right: 0.4rem; vertical-align: -0.1rem; border: 2px solid; }
+.side .legend .cp { border-color: #0019a8; background: #fff; width: 0.6rem; height: 0.6rem; }
+.side .legend .active { border-color: #ff7a00; background: rgba(255, 122, 0, 0.35); }
+.side .legend .suggest { border: 2px dashed #2a9d4b; background: rgba(42, 157, 75, 0.12); }
+.side .legend .pointer { border-color: #e6194b; background: rgba(230, 25, 75, 0.25); }
+
+/* The side panel scrolls as a whole; the list's header sticks to its top. */
+.side { overflow-y: auto; }
+.side .list { flex: none; overflow: visible; }
+.side .section { flex: none; }
+
+.side .links summary { cursor: pointer; }
+.side .links summary .warn { font-weight: 400; }
+.side .links[open] summary { margin-bottom: 0.3rem; }
+.toolbar select[aria-label='Pair for TIN export'] { max-width: 14rem; }
+/* The save status shrinks (never wraps the toolbar, which would move the pictures). */
+.toolbar .saved { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }

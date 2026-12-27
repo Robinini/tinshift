@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ski map ↔ real terrain</title>
+    <meta name="description" content="Point at a piste, lift or restaurant on the painted piste map to find it on the real map, and the other way round. Lifts and pistes from OpenStreetMap can be drawn onto the painting through the same triangles." />
+    <meta name="tags" content="illustration, OpenStreetMap, overlay, GeoJSON, OlImageSpace" />
+    <style>
+      .maps { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .map { height: 65vh; min-height: 380px; }
+      @media (max-width: 800px) { .maps { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="maps">
+      <div><h5>Ski map (Grüsch-Danusa)</h5><div id="ski" class="map"></div></div>
+      <div><h5>OpenStreetMap</h5><div id="osm" class="map"></div></div>
+    </div>
+    <form class="controls">
+      <label><input id="overlay" type="checkbox" /> OpenStreetMap lifts and pistes</label>
+      <label><input id="triangles" type="checkbox" /> Triangles</label>
+    </form>
+    <p class="credits">
+      Piste map © <a href="https://www.gruesch-danusa.ch">Grüsch-Danusa</a>, all rights reserved (retrieved 25 Dec 2026;
+      shown as an example, not openly licensed).
+    </p>
+    <script type="module" src="./ski.js"></script>
+  </body>
+</html>

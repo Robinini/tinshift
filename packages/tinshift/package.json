@@ -1,6 +1,6 @@
 {
   "name": "tinshift",
-  "version": "1.0.0-alpha.0",
+  "version": "1.0.0",
   "description": "JavaScript port of PROJ's triangulation based transformation (+proj=tinshift) and TIN JSON format",
   "keywords": [
     "proj",
@@ -27,7 +27,8 @@
     "src",
     "bin",
     "LICENSE",
-    "LICENSE-PROJ"
+    "LICENSE-PROJ",
+    "PROJ-PARALLELS.md"
   ],
   "scripts": {
     "test": "node --test"
@@ -56,5 +57,9 @@
     "proj4": {
       "optional": true
     }
+  },
+  "homepage": "https://robinini.github.io/tinshift/",
+  "bugs": {
+    "url": "https://github.com/Robinini/tinshift/issues"
   }
 }

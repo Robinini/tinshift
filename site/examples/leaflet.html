@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>London with Leaflet</title>
+    <meta name="description" content="The London example with the Leaflet adapter: the Tube map as a Leaflet image overlay in pixel coordinates, linked with an OpenStreetMap Leaflet map." />
+    <meta name="demo" content="london" />
+    <meta name="tags" content="Leaflet, schematic, OpenStreetMap, circle" />
+    <style>
+      .maps { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .map { height: 60vh; min-height: 380px; }
+      @media (max-width: 800px) { .maps { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="maps">
+      <div><h5>Tube map</h5><div id="tube" class="map"></div></div>
+      <div><h5>OpenStreetMap</h5><div id="osm" class="map"></div></div>
+    </div>
+    <p class="credits">
+      Tube map: <a href="https://commons.wikimedia.org/wiki/File:London_Underground_Overground_DLR_Crossrail_map.svg">Sameboat and Wikimedians</a>,
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+    </p>
+    <script type="module" src="./leaflet.js"></script>
+  </body>
+</html>

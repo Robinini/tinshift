@@ -8,9 +8,15 @@
   </head>
   <body>
     <header class="top">
-      <a class="logo" href="./">tinshift</a>
+      <a class="logo" href="./">tinshift</a><a class="version" href="https://github.com/Robinini/tinshift/releases" title="Release">v%VITE_VERSION%</a>
       <h1>Control point editor</h1>
-      <p>Pick a point, then click where it is in each picture. Hover to see where the current triangles put it. Your work is saved in this browser.</p>
+      <select id="project" aria-label="Open a demo in the editor"><option value="">New project</option></select>
+      <p>
+        <strong>1.</strong> Drop pictures (or a demo's config.json and points.json) onto the page.
+        <strong>2.</strong> Press "+ New point", then click the same place in each picture.
+        <strong>3.</strong> Hover and switch on "Triangles" to check.
+        <strong>4.</strong> Download points.json and config.json to keep your work.
+      </p>
     </header>
     <div class="toolbar"></div>
     <div class="editor">

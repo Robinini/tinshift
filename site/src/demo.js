@@ -1,9 +1,9 @@
 // Generic demo page: demo.html?d=<id>[&only=<spaceId>]
 import 'ol/ol.css';
 import './style.css';
-import { Tinmap, watchGeolocation } from 'tinmap';
-import { addWarpedLayer } from 'tinmap/ol';
-import { DomSpace } from 'tinmap/dom';
+import { Tinmap, watchGeolocation } from '@robinini/tinmap';
+import { addWarpedLayer } from '@robinini/tinmap/ol';
+import { DomSpace } from '@robinini/tinmap/dom';
 import { loadDemo, createPanel, createOlSpace, h, resolveUrl } from './lib.js';
 
 const params = new URLSearchParams(location.search);
@@ -126,7 +126,7 @@ async function main() {
     tm.hideMeshes();
     if (mesh.checked) for (const s of spaces.slice(1)) tm.showMesh(spaces[0].id, s.id);
   });
-  toolbar.append(h('label', { title: 'Show the triangles between control points' }, mesh, 'Triangles'));
+  toolbar.append(h('label', { title: 'Show the triangles between control points. Red ones are folded (mirrored between the two pictures): expected on schematics and 3D scenes, otherwise check the points.' }, mesh, 'Triangles'));
 
   // Warped map layers.
   for (const w of config.warp ?? []) {

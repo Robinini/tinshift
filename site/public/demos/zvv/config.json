@@ -1,0 +1,37 @@
+{
+  "title": "ZVV S-Bahn map ↔ SWISSIMAGE",
+  "description": "The Zürich S-Bahn network map linked to swisstopo aerial imagery: point at a station on either side, or bend the aerial photo to fit the schematic.",
+  "status": "ready",
+  "spaces": [
+    {
+      "id": "zvv",
+      "type": "image",
+      "title": "ZVV network map",
+      "url": "zvv.jpg",
+      "size": [
+        2526,
+        3572
+      ]
+    },
+    {
+      "id": "swissimage",
+      "type": "map",
+      "title": "SWISSIMAGE (swisstopo)",
+      "center": [
+        8.54,
+        47.38
+      ],
+      "zoom": 10
+    }
+  ],
+  "points": "points.json",
+  "fallbackStrategy": "nearest_side",
+  "warp": [
+    {
+      "image": "zvv",
+      "map": "swissimage",
+      "opacity": 0.6
+    }
+  ],
+  "attribution": "Network map: © <a href=\"https://www.zvv.ch\">Zürcher Verkehrsverbund</a>, <a href=\"https://www.zvv.ch/content/dam/fahrgastinfo/netzpl%C3%A4ne/zvv-verbund.pdf\">original PDF</a> (valid from 13.12.2026), not under an open licence. Aerial imagery: <a href=\"https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10\">SWISSIMAGE</a> © swisstopo. Station positions © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors."
+}

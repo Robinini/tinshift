@@ -4,7 +4,7 @@ import { trackErrors, ready, pointData, near } from './helpers.js';
 test('gallery lists the demos', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('./');
-  await expect(page.locator('.card')).toHaveCount(7);
+  await expect(page.locator('.card')).toHaveCount(8);
   expect(errors).toEqual([]);
 });
 
@@ -76,7 +76,7 @@ async function checkStation(page, name, otherId, tol) {
 
 test('Leaflet version links both ways', async ({ page }) => {
   const errors = trackErrors(page);
-  await page.goto('leaflet.html');
+  await page.goto('examples/leaflet.html');
   await ready(page);
   await checkStation(page, 'Oxford Circus', 'osm', 0.002);
   await checkStation(page, 'Bank', 'osm', 0.002);
@@ -85,7 +85,7 @@ test('Leaflet version links both ways', async ({ page }) => {
 
 test('plain DOM version (img + inline svg)', async ({ page }) => {
   const errors = trackErrors(page);
-  await page.goto('plain.html');
+  await page.goto('examples/plain.html');
   await ready(page);
   await checkStation(page, 'Oxford Circus', 'geo', 1);
   await checkStation(page, 'Bank', 'geo', 1);
@@ -96,7 +96,7 @@ test('plain DOM version (img + inline svg)', async ({ page }) => {
 
 test('ski demo: piste map and map linked, OSM lifts drawn on the painting', async ({ page }) => {
   const errors = trackErrors(page);
-  await page.goto('demo.html?d=ski');
+  await page.goto('examples/ski.html');
   await ready(page);
   // The OSM overlay is off at first; switch it on.
   await page.getByLabel('OpenStreetMap lifts and pistes').check();
@@ -115,7 +115,7 @@ test('ski demo: piste map and map linked, OSM lifts drawn on the painting', asyn
 
 test('alps-iss demo: photo and map linked, extrapolates beyond the outer points', async ({ page }) => {
   const errors = trackErrors(page);
-  await page.goto('demo.html?d=alps-iss');
+  await page.goto('examples/alps-iss.html');
   await ready(page);
   const r = await page.evaluate(() => {
     const tm = window.tinmap;

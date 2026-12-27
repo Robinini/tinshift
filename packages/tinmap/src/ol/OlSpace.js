@@ -32,7 +32,7 @@ export function olStyle(s, label, type) {
       ? new CircleStyle({
           radius: s.radius ?? 7,
           fill: fill ?? new Fill({ color: 'rgba(255,255,255,0.6)' }),
-          stroke: new Stroke({ color, width: s.width ?? 2.5 }),
+          stroke: new Stroke({ color, width: s.width ?? 2.5, lineDash: s.dash }),
         })
       : undefined,
     text: label

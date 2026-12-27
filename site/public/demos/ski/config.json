@@ -1,5 +1,5 @@
 {
-  "title": "Grüsch-Danusa piste map ↔ real terrain",
+  "title": "Ski map ↔ real terrain",
   "description": "Point at a piste, lift or restaurant on the painted map to find it on the real map, and the other way round. Optionally, lifts and pistes from OpenStreetMap can be drawn onto the painting through the same triangles.",
   "status": "ready",
   "spaces": [

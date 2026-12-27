@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>No map library</title>
+    <meta name="description" content="An &lt;img&gt; of the Tube map and an inline &lt;svg&gt; with the stations at their real positions, linked with DomSpace. The SVG's control points are read from its elements' ids, as you would for a hand-drawn plan." />
+    <meta name="demo" content="london" />
+    <meta name="tags" content="no map library, DomSpace, SVG, pointsFromIds" />
+    <style>
+      .plain { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+      .plain figure { margin: 0; }
+      .plain img, .plain svg { width: 100%; height: auto; display: block; border: 1px solid #ddd; }
+      .plain svg circle { fill: #0088cc; }
+      @media (max-width: 800px) { .plain { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="plain">
+      <figure><figcaption>Tube map (&lt;img&gt;)</figcaption><img id="tube" src="../demos/london/tube.svg" alt="Tube map" /></figure>
+      <figure><figcaption>Real positions (inline &lt;svg&gt;, Web Mercator)</figcaption><svg id="geo"></svg></figure>
+    </div>
+    <script type="module" src="./plain.js"></script>
+  </body>
+</html>
