@@ -3,492 +3,813 @@
   "statue_top": {
    "name": "Statue of Freedom, top",
    "walter": [
-    500.0,
-    62.0
+    500,
+    62
    ],
    "closeup": [
-    792.0,
-    19.0
+    792,
+    19
    ],
    "photo2": [
-    1113.0,
-    11.0
+    1113,
+    11
    ],
    "photo1": [
-    1217.0,
-    36.0
+    1217,
+    36
    ]
   },
   "statue_base": {
    "name": "Statue of Freedom, feet",
    "walter": [
-    500.0,
-    152.0
+    500,
+    152
    ],
    "closeup": [
-    792.0,
-    138.0
+    792,
+    138
    ],
    "photo2": [
-    1113.0,
-    47.0
+    1113,
+    47
    ],
    "photo1": [
-    1217.0,
-    83.0
+    1217,
+    83
    ]
   },
   "lantern_top_l": {
    "name": "Lantern, top ring (left)",
    "walter": [
-    442.0,
-    249.0
+    442,
+    249
    ],
    "closeup": [
-    691.0,
-    307.0
+    691,
+    307
    ],
    "photo2": [
-    1083.0,
-    100.0
+    1083,
+    100
    ],
    "photo1": [
-    1181.0,
-    128.0
+    1181,
+    128
    ]
   },
   "lantern_top_r": {
    "name": "Lantern, top ring (right)",
    "walter": [
-    561.0,
-    249.0
+    561,
+    249
    ],
    "closeup": [
-    891.0,
-    307.0
+    891,
+    307
    ],
    "photo2": [
-    1144.0,
-    100.0
+    1144,
+    100
    ],
    "photo1": [
-    1253.0,
-    128.0
+    1253,
+    128
    ]
   },
   "lantern_base_l": {
    "name": "Lantern, foot of columns (left)",
    "walter": [
-    446.0,
-    369.0
+    446,
+    369
    ],
    "closeup": [
-    709.0,
-    488.0
+    709,
+    488
    ],
    "photo2": [
-    1087.0,
-    158.0
+    1087,
+    158
    ],
    "photo1": [
-    1186.0,
-    189.0
+    1186,
+    189
    ]
   },
   "lantern_base_r": {
    "name": "Lantern, foot of columns (right)",
    "walter": [
-    554.0,
-    369.0
+    554,
+    369
    ],
    "closeup": [
-    875.0,
-    488.0
+    875,
+    488
    ],
    "photo2": [
-    1141.0,
-    158.0
+    1141,
+    158
    ],
    "photo1": [
-    1247.0,
-    189.0
+    1247,
+    189
    ]
   },
   "cupola_top_l": {
    "name": "Top of the ribbed dome (left)",
    "walter": [
-    410.0,
-    439.0
+    410,
+    439
    ],
    "closeup": [
-    648.0,
-    592.0
+    648,
+    592
    ],
    "photo2": [
-    1069.0,
-    189.0
+    1069,
+    189
    ],
    "photo1": [
-    1161.0,
-    222.0
+    1161,
+    222
    ]
   },
   "cupola_top_r": {
    "name": "Top of the ribbed dome (right)",
    "walter": [
-    594.0,
-    439.0
+    594,
+    439
    ],
    "closeup": [
-    941.0,
-    592.0
+    941,
+    592
    ],
    "photo2": [
-    1160.0,
-    189.0
+    1160,
+    189
    ],
    "photo1": [
-    1269.0,
-    222.0
+    1269,
+    222
    ]
   },
   "cupola_window": {
    "name": "Dome window facing west",
    "walter": [
-    500.0,
-    595.0
+    500,
+    595
    ],
    "closeup": [
-    800.0,
-    776.0
+    800,
+    776
    ],
    "photo2": [
-    1118.0,
-    251.0
+    1118,
+    251
+   ],
+   "photo1": [
+    1217.345,
+    272.743696
    ]
   },
   "cupola_base_l": {
    "name": "Foot of the ribbed dome (left)",
    "walter": [
-    278.0,
-    626.0
+    278,
+    626
    ],
    "closeup": [
-    429.0,
-    840.0
+    429,
+    840
    ],
    "photo2": [
-    1001.0,
-    272.0
+    1001,
+    272
    ],
    "photo1": [
-    1078.0,
-    311.0
+    1078,
+    311
    ]
   },
   "cupola_base_r": {
    "name": "Foot of the ribbed dome (right)",
    "walter": [
-    729.0,
-    626.0
+    729,
+    626
    ],
    "closeup": [
-    1165.0,
-    840.0
+    1165,
+    840
    ],
    "photo2": [
-    1232.0,
-    272.0
+    1232,
+    272
    ],
    "photo1": [
-    1347.0,
-    311.0
+    1347,
+    311
    ]
   },
   "attic_top": {
    "name": "Attic cornice (centre)",
    "walter": [
-    500.0,
-    724.0
+    500,
+    724
    ],
    "closeup": [
-    792.0,
-    995.0
+    792,
+    995
    ],
    "photo2": [
-    1113.0,
-    321.0
+    1113,
+    321
    ],
    "photo1": [
-    1217.0,
-    356.0
+    1217,
+    356
    ]
   },
   "attic_top_l": {
    "name": "Attic cornice (left)",
    "walter": [
-    229.0,
-    724.0
+    229,
+    724
    ],
    "closeup": [
-    320.0,
-    1037.0
+    320,
+    1037
    ],
    "photo2": [
-    966.0,
-    334.0
+    966,
+    334
    ],
    "photo1": [
-    1031.0,
-    389.0
+    1031,
+    389
    ]
   },
   "attic_top_r": {
    "name": "Attic cornice (right)",
    "walter": [
-    780.0,
-    724.0
+    780,
+    724
    ],
    "closeup": [
-    1280.0,
-    1040.0
+    1280,
+    1040
    ],
    "photo2": [
-    1263.0,
-    334.0
+    1263,
+    334
    ],
    "photo1": [
-    1403.0,
-    389.0
+    1403,
+    389
    ]
   },
   "balustrade": {
    "name": "Balustrade above the colonnade (centre)",
    "walter": [
-    500.0,
-    856.0
+    500,
+    856
    ],
    "photo2": [
-    1116.0,
-    377.0
+    1116,
+    377
    ],
    "photo1": [
-    1217.0,
-    425.0
+    1217,
+    425
+   ],
+   "closeup": [
+    793.353,
+    1193.706
    ]
   },
   "balustrade_l": {
    "name": "Balustrade above the colonnade (left)",
    "walter": [
-    184.0,
-    856.0
+    184,
+    856
    ],
    "closeup": [
-    307.0,
-    1240.0
+    307,
+    1240
    ],
    "photo2": [
-    975.0,
-    392.0
+    975,
+    392
    ],
    "photo1": [
-    1033.0,
-    444.0
+    1033,
+    444
    ]
   },
   "balustrade_r": {
    "name": "Balustrade above the colonnade (right)",
    "walter": [
-    824.0,
-    856.0
+    824,
+    856
    ],
    "closeup": [
-    1288.0,
-    1240.0
+    1288,
+    1240
    ],
    "photo2": [
-    1260.0,
-    390.0
+    1260,
+    390
    ],
    "photo1": [
-    1400.0,
-    444.0
+    1400,
+    444
    ]
   },
   "colonnade_top": {
    "name": "Colonnade cornice (centre)",
    "walter": [
-    500.0,
-    880.0
+    500,
+    880
    ],
    "photo2": [
-    1116.0,
-    403.0
+    1116,
+    403
    ],
    "photo1": [
-    1217.0,
-    464.0
+    1218.592,
+    461.609
    ],
    "build1860": [
-    732.0,
-    484.0
+    732,
+    484
+   ],
+   "closeup": [
+    795.406,
+    1259.492
    ]
   },
   "colonnade_top_l": {
    "name": "Colonnade cornice (left)",
    "walter": [
-    173.0,
-    880.0
+    173,
+    880
    ],
    "photo2": [
-    938.0,
-    415.0
+    938.77,
+    419.626
    ],
    "photo1": [
-    992.0,
-    494.0
+    992,
+    494
    ],
    "build1860": [
-    643.0,
-    490.0
+    643,
+    490
    ]
   },
   "colonnade_top_r": {
    "name": "Colonnade cornice (right)",
    "walter": [
-    836.0,
-    880.0
+    836,
+    880
    ],
    "photo2": [
-    1292.0,
-    415.0
+    1292,
+    415
    ],
    "photo1": [
-    1439.0,
-    497.0
+    1439,
+    497
    ],
    "build1860": [
-    821.0,
-    490.0
+    821,
+    490
    ]
   },
   "colonnade_base_l": {
    "name": "Foot of the colonnade (left)",
    "walter": [
-    182.0,
-    1053.0
+    182,
+    1053
    ],
    "photo2": [
-    946.0,
-    500.0
+    946,
+    500
    ],
    "photo1": [
-    1000.0,
-    556.0
+    1000,
+    556
    ],
    "build1860": [
-    641.0,
-    542.0
+    641,
+    542
    ]
   },
   "colonnade_base_r": {
    "name": "Foot of the colonnade (right)",
    "walter": [
-    820.0,
-    1053.0
+    820,
+    1053
    ],
    "photo2": [
-    1286.0,
-    500.0
+    1286,
+    500
    ],
    "photo1": [
-    1428.0,
-    561.0
+    1428,
+    561
    ],
    "build1860": [
-    821.0,
-    542.0
+    821,
+    542
    ]
   },
   "centre_roof_n": {
    "name": "Centre building roof, north corner",
    "photo2": [
-    857.0,
-    522.0
+    857,
+    522
    ],
    "build1860": [
-    602.0,
-    558.0
+    602,
+    558
+   ],
+   "walter": [
+    107.018059,
+    1194.743
    ]
   },
   "centre_roof_s": {
    "name": "Centre building roof, south corner",
    "photo2": [
-    1405.0,
-    528.0
+    1405,
+    528
    ],
    "build1860": [
-    852.0,
-    558.0
+    852,
+    558
    ],
    "photo1": [
-    1728.0,
-    622.0
+    1728,
+    622
+   ],
+   "walter": [
+    912.152,
+    1199.007
    ]
   },
   "house_wing_end": {
    "name": "House wing, south end of the roof",
    "photo2": [
-    2252.0,
-    552.0
+    2252,
+    552
    ],
    "build1860": [
-    1262.0,
-    572.0
+    1262,
+    572
    ]
   },
   "bay_s_pediment": {
    "name": "South bay of the centre, window pediment",
    "photo2": [
     1350.5,
-    633.0
+    633
    ],
    "photo1": [
-    1670.0,
-    749.0
+    1670,
+    749
    ]
   },
   "bay_s_window": {
    "name": "South bay of the centre, upper window",
    "photo2": [
     1350.5,
-    598.0
+    598
    ],
    "photo1": [
-    1668.0,
+    1668,
     710.5
+   ],
+   "walter": [
+    995.221,
+    1375.986
+   ],
+   "build1860": [
+    854.529,
+    615.265
    ]
   },
   "portico_s_capital": {
    "name": "Centre portico, outer south capital",
    "photo2": [
-    1290.0,
-    574.0
+    1290,
+    574
    ],
    "photo1": [
-    1610.0,
-    662.0
+    1610,
+    662
+   ],
+   "build1860": [
+    818.802,
+    597.382
    ]
   },
   "connector_s_roof": {
    "name": "South connecting block, roof by the centre",
    "photo2": [
-    1403.0,
-    569.0
+    1403,
+    569
    ],
    "photo1": [
-    1733.0,
+    1733,
     710.5
+   ]
+  },
+  "south_pavilion_lower_window": {
+   "name": "South pavilion, lower window",
+   "photo2": [
+    1350.7,
+    655
+   ],
+   "photo1": [
+    1671.3,
+    781.7
+   ]
+  },
+  "south_pavilion_cornice_corner": {
+   "name": "South pavilion, cornice corner",
+   "photo2": [
+    1406,
+    553.3
+   ],
+   "photo1": [
+    1739.3,
+    648.3
+   ]
+  },
+  "south_pavilion_balustrade_right_end": {
+   "name": "South pavilion, balustrade right end",
+   "photo2": [
+    1370.3,
+    534
+   ],
+   "photo1": [
+    1689.3,
+    621.7
+   ]
+  },
+  "west_portico_southernmost_column_foot": {
+   "name": "West portico, southernmost column foot",
+   "photo2": [
+    1290.7,
+    663.3
+   ],
+   "photo1": [
+    1610.7,
+    790
+   ]
+  },
+  "south_pavilion_right_pilaster_capital": {
+   "name": "South pavilion, right pilaster capital",
+   "photo2": [
+    1393.3,
+    583.3
+   ],
+   "photo1": [
+    1721.7,
+    686.7
+   ]
+  },
+  "south_pavilion_left_pilaster_capital": {
+   "name": "South pavilion, left pilaster capital",
+   "photo2": [
+    1310,
+    581.7
+   ],
+   "photo1": [
+    1635,
+    685
+   ]
+  },
+  "portico_cap_3": {
+   "name": "West portico, 3rd column capital from the left",
+   "photo2": [
+    1046.7,
+    569.5
+   ],
+   "photo1": [
+    1283.3,
+    636
+   ]
+  },
+  "portico_cap_5": {
+   "name": "West portico, 5th column capital",
+   "photo2": [
+    1112.7,
+    569.5
+   ],
+   "photo1": [
+    1375,
+    640
+   ]
+  },
+  "portico_cap_6": {
+   "name": "West portico, 6th column capital",
+   "photo2": [
+    1159.3,
+    569.5
+   ],
+   "photo1": [
+    1436.7,
+    646.7
+   ]
+  },
+  "portico_cap_7": {
+   "name": "West portico, 7th column capital",
+   "photo2": [
+    1206,
+    569.5
+   ],
+   "photo1": [
+    1501.7,
+    655
+   ]
+  },
+  "portico_cap_8": {
+   "name": "West portico, 8th column capital",
+   "photo2": [
+    1224,
+    569.5
+   ],
+   "photo1": [
+    1525,
+    655
+   ]
+  },
+  "portico_cap_9": {
+   "name": "West portico, 9th column capital",
+   "photo2": [
+    1270.7,
+    569.5
+   ],
+   "photo1": [
+    1588.3,
+    661.7
+   ]
+  },
+  "attic_bal_r_end": {
+   "name": "Portico attic balustrade, south end",
+   "photo2": [
+    1265,
+    523
+   ],
+   "photo1": [
+    1576.7,
+    585
+   ]
+  },
+  "attic_bal_r_start": {
+   "name": "Portico attic balustrade, last section, north end",
+   "photo2": [
+    1226.7,
+    523
+   ],
+   "photo1": [
+    1531.7,
+    585
+   ]
+  },
+  "attic_bal_2_end": {
+   "name": "Portico attic balustrade, 2nd-last section, south end",
+   "photo2": [
+    1200,
+    523
+   ],
+   "photo1": [
+    1493.3,
+    584
+   ],
+   "walter": [
+    669.334,
+    1128.642
+   ]
+  },
+  "attic_bal_2_start": {
+   "name": "Portico attic balustrade, 2nd-last section, north end",
+   "photo2": [
+    1163.5,
+    523
+   ],
+   "photo1": [
+    1445,
+    583
+   ],
+   "build1860": [
+    753.727,
+    564.172
+   ]
+  },
+  "portico_cornice_s": {
+   "name": "Portico cornice, south corner",
+   "photo2": [
+    1300,
+    546.7
+   ],
+   "photo1": [
+    1630,
+    626.7
+   ]
+  },
+  "p47": {
+   "photo2": [
+    410.535,
+    537.87
+   ],
+   "photo1": [
+    509.37,
+    580.993
+   ],
+   "build1860": [
+    406.166,
+    576.043
+   ]
+  },
+  "p48": {
+   "photo2": [
+    487.994,
+    590.263
+   ],
+   "build1860": [
+    425.56,
+    590.73
+   ],
+   "photo1": [
+    559.335,
+    646.806
+   ]
+  },
+  "p49": {
+   "build1860": [
+    481.301,
+    583.36
+   ],
+   "photo2": [
+    596.855,
+    569.306
+   ],
+   "photo1": [
+    609.299,
+    636.276
+   ]
+  },
+  "p50": {
+   "photo1": [
+    973.831,
+    918.515
+   ],
+   "photo2": [
+    894.131,
+    728.581
+   ]
+  },
+  "p51": {
+   "build1860": [
+    400.41,
+    680.707
+   ],
+   "photo2": [
+    416.815,
+    793.549
+   ],
+   "photo1": [
+    504.874,
+    1000.195
+   ],
+   "walter": [
+    62.288233,
+    1457.012
+   ]
+  },
+  "p52": {
+   "photo1": [
+    1952.624,
+    769.322
+   ],
+   "photo2": [
+    1708.373,
+    595.794
+   ],
+   "build1860": [
+    1032.6,
+    594.084
+   ]
+  },
+  "p53": {
+   "photo2": [
+    1401.619,
+    732.905
+   ],
+   "photo1": [
+    1957.039,
+    881.301
    ]
   }
  }

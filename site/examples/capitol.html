@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>US Capitol: photos, a drawing and a building site</title>
+    <meta name="description" content="One place, seen from different angles and in different states – like the photo exhibits in a court case. Five pictures of the Capitol's west front: 2016, 6 January 2021, a close-up of the dome, Walter's 1859 design drawing and the dome under construction in 1860. Point at a spot in any picture to see it in the others. Click to pin a lettered marker, as you would mark an exhibit: it stays in every picture that shows that spot. Pictures that don't show it stay empty, so the 1860 photo has nothing above the colonnade, which hadn't been built yet." />
+    <meta name="tags" content="photos, evidence, markers, no map library, DomSpace, addOverlay, fallbackStrategy none" />
+    <style>
+      .shots { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-start; }
+      .shots figure { margin: 0; }
+      .shots img { display: block; height: clamp(16rem, 40vh, 28rem); width: auto; cursor: crosshair; user-select: none; touch-action: none; }
+      .shots figcaption { font-size: 0.85rem; padding-top: 0.3rem; }
+      @media (max-width: 700px) { .shots img { height: auto; width: calc(100vw - 2rem); } }
+    </style>
+  </head>
+  <body>
+    <div class="shots">
+      <figure><img id="photo2" src="../demos/capitol/photo2.jpg" alt="" draggable="false" /><figcaption>West front, 2016</figcaption></figure>
+      <figure><img id="photo1" src="../demos/capitol/photo1.jpg" alt="" draggable="false" /><figcaption>6 January 2021</figcaption></figure>
+      <figure><img id="closeup" src="../demos/capitol/closeup.jpg" alt="" draggable="false" /><figcaption>Dome close-up, 2016</figcaption></figure>
+      <figure><img id="walter" src="../demos/capitol/walter.jpg" alt="" draggable="false" /><figcaption>Thomas U. Walter, dome design, 1859</figcaption></figure>
+      <figure><img id="build1860" src="../demos/capitol/build1860.jpg" alt="" draggable="false" /><figcaption>The dome being built, 1860</figcaption></figure>
+    </div>
+    <form class="controls">
+      <span>Markers:</span>
+      <span id="markers">none yet – click a picture</span>
+      <button id="clear" type="button">Clear</button>
+    </form>
+    <p class="credits">
+      Pictures (Wikimedia Commons):
+      <a href="https://commons.wikimedia.org/wiki/File:%27Area_Closed%27_--_West_Front_of_the_U.S._Capitol_Washington_(DC)_October_2016_(29766575073).jpg">west front, 2016</a> and
+      <a href="https://commons.wikimedia.org/wiki/File:Restored_Dome_of_the_U.S._Capitol_(West_Front)_Washington_(DC)_October_2016_(30382727226).jpg">dome close-up, 2016</a>: Ron Cogswell, CC BY 2.0;
+      <a href="https://commons.wikimedia.org/wiki/File:2021_storming_of_the_United_States_Capitol_DSC09254-2_(50820534063)_(retouched).jpg">6 January 2021</a>: Tyler Merbler, CC BY 2.0;
+      <a href="https://commons.wikimedia.org/wiki/File:Elevation,_Revised_Dome_Design_1859_(39945653514).jpg">elevation, revised dome design, 1859</a>: Thomas U. Walter (Architect of the Capitol), public domain;
+      <a href="https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_Construction_of_the_Capitol_Dome_-_1860.jpg">construction of the dome, 1860</a>: Architect of the Capitol, public domain.
+    </p>
+    <script type="module" src="./capitol.js"></script>
+  </body>
+</html>

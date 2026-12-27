@@ -8,12 +8,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "tinmap": "1.0.0-alpha.0",
-    "tinshift": "1.0.0-alpha.0",
+    "@robinini/tinmap": "1.0.0",
+    "leaflet": "^1.9.4",
     "ol": "^10.11.0",
-    "leaflet": "^1.9.4"
+    "tinshift": "1.0.0"
   },
   "devDependencies": {
+    "@fontsource/quattrocento-sans": "^6.0.0",
+    "highlight.js": "^11.13.0",
     "vite": "^7.0.0"
   }
 }

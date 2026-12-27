@@ -4,8 +4,8 @@
  * Point-query quadtree for axis-aligned rectangles.
  *
  * Port of PROJ `src/quadtree.hpp` (itself derived from the GDAL/Shapelib
- * quadtree). Copyright (c) 2020 Even Rouault, MIT licence: see
- * LICENSE-PROJ in this package.
+ * quadtree). Copyright (c) 1999-2008 Frank Warmerdam, (c) 2008-2020
+ * Even Rouault, MIT licence: see LICENSE-PROJ in this package.
  *
  * Differences from the C++ original (behaviour is identical):
  * - Feature bounds are kept in a shared Float64Array, so items are just ids.

@@ -4,7 +4,17 @@
     "title": "London Underground ↔ OpenStreetMap",
     "kind": "schematic ↔ map",
     "status": "ready",
-    "description": "Point at the Tube map to see the real place, or at the street map to see it on the Tube map. Shows the 5 minutes walk circle as an ellipse and can bend the street map to fit the schematic.",
+    "description": "Point at the Tube map to see the real place, or at the street map to see it on the Tube map. Shows the 5 minutes walk circle as it looks on the schematic.",
+    "library": "OpenLayers",
+    "href": "examples/london.html"
+  },
+  {
+    "id": "zvv",
+    "href": "examples/zvv.html",
+    "title": "Raster warp: SWISSIMAGE ↔ ZVV network map",
+    "kind": "raster reprojection",
+    "status": "ready",
+    "description": "swisstopo's aerial imagery bent to fit the Zürich transport network map, and the network map bent onto the imagery, with OpenLayers raster reprojection.",
     "library": "OpenLayers"
   },
   {
@@ -13,7 +23,8 @@
     "kind": "pictures ↔ pictures",
     "status": "ready",
     "description": "Five pictures of the Capitol side by side: photos from 2016 and 2021, a close-up of the dome, Walter’s 1859 drawing and the dome being built in 1860. Point at one and the spot is marked in all the others that show it.",
-    "library": "no map library"
+    "library": "no map library",
+    "href": "examples/capitol.html"
   },
   {
     "id": "alps-iss",
@@ -21,19 +32,21 @@
     "kind": "photo ↔ map",
     "status": "ready",
     "description": "A NASA astronaut photo of the Alps (ISS Expedition 57) linked with OpenStreetMap in both directions. In the Alps? See where you are on the photo.",
-    "library": "OpenLayers"
+    "library": "OpenLayers",
+    "href": "examples/alps-iss.html"
   },
   {
     "id": "ski",
-    "title": "Grüsch-Danusa piste map ↔ real terrain",
+    "title": "Ski map ↔ real terrain",
     "kind": "illustration ↔ map",
     "status": "ready",
     "description": "The illustrated piste map of Grüsch-Danusa linked to the real map: lifts, pistes and restaurants from OpenStreetMap drawn onto the illustration, and back.",
-    "library": "OpenLayers"
+    "library": "OpenLayers",
+    "href": "examples/ski.html"
   },
   {
     "id": "leaflet",
-    "href": "leaflet.html",
+    "href": "examples/leaflet.html",
     "title": "Leaflet version",
     "kind": "Leaflet adapter",
     "status": "ready",
@@ -42,7 +55,7 @@
   },
   {
     "id": "plain",
-    "href": "plain.html",
+    "href": "examples/plain.html",
     "title": "No map library",
     "kind": "plain HTML / SVG",
     "status": "ready",

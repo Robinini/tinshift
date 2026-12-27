@@ -1,5 +1,5 @@
 // Shared helpers for the demo site: loading demo configs and creating spaces.
-import { OlMapSpace, OlImageSpace } from 'tinmap/ol';
+import { OlMapSpace, OlImageSpace } from '@robinini/tinmap/ol';
 
 /**
  * Demo config (demos/<id>/config.json):
