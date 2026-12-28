@@ -1,6 +1,6 @@
 {
   "title": "London Underground ↔ OpenStreetMap",
-  "description": "Move the pointer over either map. The circle is a 400 m (≈5 minutes) walk, drawn as it appears on the schematic.",
+  "description": "Move the pointer over (or tap) either map. The circle is a 400 m (≈5 minutes) walk, drawn as it appears on the schematic.",
   "status": "ready",
   "spaces": [
     {

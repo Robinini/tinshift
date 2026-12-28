@@ -70,14 +70,17 @@ export class DomSpace extends Space {
 
     if (options.pointer !== false) {
       const move = (/** @type {PointerEvent} */ e) => this.emitPointer(this.clientToInternal(e.clientX, e.clientY));
-      const leave = () => this.emitPointer(null);
+      // A finger "leaves" as soon as it lifts: keep the tapped position.
+      const leave = (/** @type {PointerEvent} */ e) => {
+        if (e.pointerType !== 'touch') this.emitPointer(null);
+      };
       el.addEventListener('pointermove', /** @type {*} */ (move));
       el.addEventListener('pointerdown', /** @type {*} */ (move));
-      el.addEventListener('pointerleave', leave);
+      el.addEventListener('pointerleave', /** @type {*} */ (leave));
       this.unlisten_.push(() => {
         el.removeEventListener('pointermove', /** @type {*} */ (move));
         el.removeEventListener('pointerdown', /** @type {*} */ (move));
-        el.removeEventListener('pointerleave', leave);
+        el.removeEventListener('pointerleave', /** @type {*} */ (leave));
       });
     }
   }

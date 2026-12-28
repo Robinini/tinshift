@@ -2,6 +2,16 @@
 
 Both packages, `tinshift` and `@robinini/tinmap`, are released together with the same version.
 
+## Unreleased
+
+### tinmap
+- Touch support: tapping an OpenLayers or DOM space now shows the position in the other spaces
+  and keeps it there. Before, the `pointerleave` a lifted finger fires cleared it straight away
+  (#3).
+
+### Site
+- Demo texts mention tapping; e2e test on an emulated phone.
+
 ## 1.0.0 – 2026-12-27
 
 First release of the rewrite. `tinshift` 0.1.x was an earlier, OpenLayers-based implementation

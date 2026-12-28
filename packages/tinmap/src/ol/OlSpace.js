@@ -85,13 +85,16 @@ export class OlSpace extends Space {
       const click = (/** @type {*} */ e) => this.emitPointer(e.coordinate);
       this.map.on('pointermove', move);
       this.map.on('click', click);
-      const leave = () => this.emitPointer(null);
+      // A finger "leaves" as soon as it lifts: keep the tapped position.
+      const leave = (/** @type {PointerEvent} */ e) => {
+        if (e.pointerType !== 'touch') this.emitPointer(null);
+      };
       const vp = this.map.getViewport();
-      vp.addEventListener('pointerleave', leave);
+      vp.addEventListener('pointerleave', /** @type {*} */ (leave));
       this.unlisten_.push(
         () => this.map.un('pointermove', move),
         () => this.map.un('click', click),
-        () => vp.removeEventListener('pointerleave', leave),
+        () => vp.removeEventListener('pointerleave', /** @type {*} */ (leave)),
       );
     }
   }
