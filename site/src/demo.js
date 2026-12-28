@@ -206,7 +206,7 @@ async function main() {
 async function gallery(config, points, base) {
   toolbar.append(
     h('span', { className: 'tag lib', title: 'Plain <img> elements linked with tinmap/dom (DomSpace)' }, 'no map library'),
-    h('span', { className: 'status' }, 'Move the pointer over any picture.'),
+    h('span', { className: 'status' }, 'Move the pointer over (or tap) any picture.'),
   );
   panels.className = 'shots';
   const imgs = config.spaces.map((sc) => {

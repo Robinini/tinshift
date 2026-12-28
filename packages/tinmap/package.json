@@ -1,6 +1,6 @@
 {
   "name": "@robinini/tinmap",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Link positions between maps, schematics, images and photos with TIN (control point) transformations. Core + OpenLayers, Leaflet and DOM adapters.",
   "keywords": [
     "openlayers",

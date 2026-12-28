@@ -1,6 +1,6 @@
 {
   "name": "tinshift",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "JavaScript port of PROJ's triangulation based transformation (+proj=tinshift) and TIN JSON format",
   "keywords": [
     "proj",
